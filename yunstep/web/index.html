@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蕴阶 · 关系推导工作台</title>
+  <link rel="stylesheet" href="/yunstep/style.css">
+  <script type="module" src="/yunstep/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark"><span class="sigil" aria-hidden="true">∴</span><div><strong>蕴阶</strong><span>关系推导工作台</span></div></div>
+    <div class="command"><button id="sample">载入示例</button><button id="plan">查看编译计划</button><button id="execute" class="primary">开始求值 <span aria-hidden="true">→</span></button></div>
+  </header>
+  <main>
+    <div class="work-title"><div><h1>推导检查台</h1></div><p id="status" role="status" aria-live="polite">正在载入遥测示例</p></div>
+    <section class="readings" aria-label="运行概况">
+      <div><span>关系数</span><strong id="relationCount">—</strong></div>
+      <div><span>编译层数</span><strong id="stratumCount">—</strong></div>
+      <div><span>候选检查</span><strong id="workCount">—</strong></div>
+      <div><span>结果指纹</span><strong class="digest" id="digest">—</strong></div>
+    </section>
+    <div class="work-grid">
+      <section class="panel input">
+        <header><h2>输入文档</h2><label class="file">导入<input id="inputFile" type="file" accept=".json,application/json"></label></header>
+        <label class="assistive" for="document">规则与原始事实 JSON</label>
+        <textarea id="document" class="document" spellcheck="false" wrap="off"></textarea>
+        <div class="budget"><label for="limit">候选检查预算</label><input id="limit" type="number" min="1" max="2000000" value="800000"></div>
+        <details><summary>变更原始事实</summary><label class="assistive" for="changes">原始事实变更 JSON</label><textarea id="changes" spellcheck="false">[{"op":"add","relation":"offline","row":["relay"]}]</textarea><button id="patch">从当前运行重新计算</button></details>
+      </section>
+      <section class="panel material">
+        <header><h2>关系结果</h2><select id="activeRun" aria-label="当前运行"></select></header>
+        <div id="strata" class="strata" aria-label="编译层"></div>
+        <div class="picker"><label for="relation">观察关系</label><select id="relation"></select><span id="total"></span></div>
+        <div class="scroll"><table id="rows" aria-label="关系元组"></table><p class="empty" id="emptyRows" hidden>该关系在当前运行中没有元组</p></div>
+        <div class="paging"><button id="previous" disabled>上一页</button><span id="pageMark">等待结果</span><button id="next" disabled>下一页</button></div>
+        <details><summary>正负依赖 · <span id="planLabel">等待编译</span></summary><ul id="edges" class="edges"></ul></details>
+      </section>
+      <section class="panel evidence">
+        <header><h2>元组见证</h2><span class="minor" id="proofLabel">等待选取</span></header>
+        <form id="probeForm"><label for="probeInput">元组探针</label><div><input id="probeInput" type="text" spellcheck="false" placeholder='["hub","relay"]'><button>查真值</button></div></form>
+        <div id="proof" class="proof"><p class="empty">点选结果元组，查看成立依据。</p></div>
+      </section>
+    </div>
+    <section class="panel timeline">
+      <header><h2>推导轮次</h2><span class="minor" id="roundLabel">等待求值</span></header>
+      <div id="rounds" class="rounds"></div>
+    </section>
+    <div class="bottom-grid">
+      <section class="panel"><header><h2>运行对照</h2></header><div class="footer-controls"><label for="leftRun">基准</label><select id="leftRun"></select><button id="compare">对照当前关系</button></div><div id="comparison" class="comparison" aria-live="polite"></div></section>
+      <section class="panel"><header><h2>复算凭证</h2></header><div class="footer-controls"><button id="receipt">导出当前凭证</button><label class="file">导入并复算<input id="replayFile" type="file" accept=".json,application/json"></label></div></section>
+    </div>
+  </main>
+</body>
+</html>

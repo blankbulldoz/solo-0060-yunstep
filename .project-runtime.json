@@ -1,0 +1,54 @@
+{
+  "language": "Python + HTML + CSS + JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".js",
+    ".css"
+  ],
+  "build_command": "python3 -m compileall -q yunstep examples && python3 -m yunstep --help",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "compile",
+      "command": "python3 -m examples.desk_walk compile"
+    },
+    {
+      "workflow_id": "plan",
+      "command": "python3 -m examples.desk_walk plan"
+    },
+    {
+      "workflow_id": "execute",
+      "command": "python3 -m examples.desk_walk execute"
+    },
+    {
+      "workflow_id": "relation",
+      "command": "python3 -m examples.desk_walk relation"
+    },
+    {
+      "workflow_id": "proof",
+      "command": "python3 -m examples.desk_walk proof"
+    },
+    {
+      "workflow_id": "probe",
+      "command": "python3 -m examples.desk_walk probe"
+    },
+    {
+      "workflow_id": "patch",
+      "command": "python3 -m examples.desk_walk patch"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m examples.desk_walk compare"
+    },
+    {
+      "workflow_id": "receipt",
+      "command": "python3 -m examples.desk_walk receipt"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m examples.desk_walk replay"
+    }
+  ]
+}

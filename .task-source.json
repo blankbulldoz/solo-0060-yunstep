@@ -1,0 +1,2720 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "计算引擎",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "质量保障",
+    "技术讨论"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "递归的探针、规则计划、稳定层和绑定模型分别支持有界缺席解释、分组派生、定向求值和规则单元链接。",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/strata.py",
+        "yunstep/planning.py",
+        "yunstep/results.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "基线工作流未发现可提供复现的现行契约违例。",
+      "source_anchors": [
+        "yunstep/fixpoint.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "候选内部扣费、轮次结束和见证生成在同一调用链，有可保语义的职责边界。",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py",
+        "yunstep/explain.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "现有修订、运行对照和复算能够接受新的用户保证，均拥有真实下游消费者。",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/differences.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "运行时仅使用 Python 标准库，目前只有一个可复算格式，无已提供的目标迁移与历史消费者组合。",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/protocol.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "相同输出规模可以掩盖无根递归或错误证明，现流程可观测真值、轮次和证据边。",
+      "source_anchors": [
+        "yunstep/fixpoint.py",
+        "yunstep/explain.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    "项目维护": {
+      "status": "unsupported",
+      "reason": "公开校验与运行说明齐备，尚无待裁决的版本兼容发布条件。",
+      "source_anchors": [
+        "yunstep/httpd.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "计划和轮次可作为候选检查的观测面，等边数不同布局有可核对的代价偏斜。",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/budget.py",
+        "yunstep/planning.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "unsupported",
+      "reason": "工作流的拒绝路径均有明确结构化提示，尚无真值异常或退化证据需要独立归因。",
+      "source_anchors": [
+        "yunstep/errors.py",
+        "yunstep/results.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    "部署运维": {
+      "status": "unsupported",
+      "reason": "单机环回服务与有界内存句柄目前没有多实例发布或有状态交接的现成部署输入。",
+      "source_anchors": [
+        "yunstep/httpd.py",
+        "yunstep/runs.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "现有示例与凭证都可由仓内输入与服务直接构造，尚无支持独立跨资源交付的证据。",
+      "source_anchors": [
+        "yunstep/assets.py",
+        "yunstep/receipts.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "代码重构": 15,
+      "质量保障": 15,
+      "技术讨论": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "program",
+      "label": "规则清单",
+      "relations": [
+        "program.declares.relation",
+        "program.contains.rule"
+      ],
+      "invariants": [
+        "关系名规范排序且唯一"
+      ]
+    },
+    {
+      "id": "relation",
+      "label": "关系声明",
+      "relations": [
+        "relation.defines.column",
+        "relation.contains.row"
+      ],
+      "invariants": [
+        "原始与派生角色互斥"
+      ]
+    },
+    {
+      "id": "column",
+      "label": "字段",
+      "relations": [
+        "column.belongs_to.relation"
+      ],
+      "invariants": [
+        "字段次序参与元组比较与指纹"
+      ]
+    },
+    {
+      "id": "row",
+      "label": "类型化元组",
+      "relations": [
+        "row.belongs_to.relation"
+      ],
+      "invariants": [
+        "字段按真实 Python 类型核验"
+      ]
+    },
+    {
+      "id": "rule",
+      "label": "推导规则",
+      "relations": [
+        "rule.head.relation",
+        "rule.contains.atom"
+      ],
+      "invariants": [
+        "规则头仅指向派生关系"
+      ]
+    },
+    {
+      "id": "atom",
+      "label": "规则文字",
+      "relations": [
+        "atom.requires.relation",
+        "atom.belongs_to.rule"
+      ],
+      "invariants": [
+        "负体变量不提供绑定"
+      ]
+    },
+    {
+      "id": "dependency",
+      "label": "带符号依赖",
+      "relations": [
+        "dependency.links.relation"
+      ],
+      "invariants": [
+        "负环不允许进入计划"
+      ]
+    },
+    {
+      "id": "stratum",
+      "label": "推导层",
+      "relations": [
+        "stratum.orders.relation",
+        "stratum.contains.round"
+      ],
+      "invariants": [
+        "负条件只观察较低层"
+      ]
+    },
+    {
+      "id": "round",
+      "label": "推导轮次",
+      "relations": [
+        "round.belongs_to.stratum",
+        "round.records.witness"
+      ],
+      "invariants": [
+        "到零新增轮才关闭"
+      ]
+    },
+    {
+      "id": "witness",
+      "label": "成立见证",
+      "relations": [
+        "witness.supports.row",
+        "witness.references.atom"
+      ],
+      "invariants": [
+        "正支持来自先前可见集合"
+      ]
+    },
+    {
+      "id": "run",
+      "label": "已发布运行",
+      "relations": [
+        "run.contains.program",
+        "run.produces.row"
+      ],
+      "invariants": [
+        "稳定结果与本次输入绑定"
+      ]
+    },
+    {
+      "id": "amendment",
+      "label": "事实变更",
+      "relations": [
+        "amendment.starts_from.run",
+        "amendment.touches.row"
+      ],
+      "invariants": [
+        "同一目标一次提交只能出现一次"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "复算凭证",
+      "relations": [
+        "receipt.encodes.program",
+        "receipt.attests.run"
+      ],
+      "invariants": [
+        "核输入再求值，核结果再登记"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "program",
+      "states": [
+        "received",
+        "validated",
+        "planned",
+        "rejected"
+      ],
+      "transitions": [
+        "received->validated",
+        "validated->planned",
+        "received->rejected",
+        "validated->rejected"
+      ],
+      "invariants": [
+        "校验或分层失败不会产生计划"
+      ]
+    },
+    {
+      "subject": "stratum",
+      "states": [
+        "planned",
+        "open",
+        "closed",
+        "aborted"
+      ],
+      "transitions": [
+        "planned->open",
+        "open->closed",
+        "open->aborted"
+      ],
+      "invariants": [
+        "零新增才可关闭，下一层依赖关闭状态"
+      ]
+    },
+    {
+      "subject": "run",
+      "states": [
+        "requested",
+        "calculating",
+        "published",
+        "refused",
+        "expired"
+      ],
+      "transitions": [
+        "requested->calculating",
+        "requested->refused",
+        "calculating->published",
+        "calculating->refused",
+        "published->expired"
+      ],
+      "invariants": [
+        "运行索引只持有完整成功模型"
+      ]
+    },
+    {
+      "subject": "amendment",
+      "states": [
+        "proposed",
+        "validated",
+        "evaluated",
+        "published",
+        "refused"
+      ],
+      "transitions": [
+        "proposed->validated",
+        "proposed->refused",
+        "validated->evaluated",
+        "validated->refused",
+        "evaluated->published"
+      ],
+      "invariants": [
+        "失败分支仍以旧运行为准"
+      ]
+    },
+    {
+      "subject": "witness_view",
+      "states": [
+        "requested",
+        "complete",
+        "truncated",
+        "absent"
+      ],
+      "transitions": [
+        "requested->complete",
+        "requested->truncated",
+        "requested->absent"
+      ],
+      "invariants": [
+        "缺席是已闭模型结论，截断是响应额度状态"
+      ]
+    },
+    {
+      "subject": "receipt_replay",
+      "states": [
+        "received",
+        "input_checked",
+        "result_checked",
+        "registered",
+        "refused"
+      ],
+      "transitions": [
+        "received->input_checked",
+        "received->refused",
+        "input_checked->result_checked",
+        "input_checked->refused",
+        "result_checked->registered"
+      ],
+      "invariants": [
+        "输入及结果校验通过才能登记"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "规则变量",
+      "occupied_by": [
+        "compile"
+      ],
+      "available": true
+    },
+    {
+      "family": "正负依赖",
+      "occupied_by": [
+        "plan"
+      ],
+      "available": true
+    },
+    {
+      "family": "封闭层",
+      "occupied_by": [
+        "execute"
+      ],
+      "available": true
+    },
+    {
+      "family": "正连接",
+      "occupied_by": [
+        "execute"
+      ],
+      "available": true
+    },
+    {
+      "family": "计算额度",
+      "occupied_by": [
+        "execute"
+      ],
+      "available": true
+    },
+    {
+      "family": "结果分页",
+      "occupied_by": [
+        "relation"
+      ],
+      "available": true
+    },
+    {
+      "family": "正推导见证",
+      "occupied_by": [
+        "proof"
+      ],
+      "available": true
+    },
+    {
+      "family": "缺席探针",
+      "occupied_by": [
+        "probe"
+      ],
+      "available": true
+    },
+    {
+      "family": "证明浏览",
+      "occupied_by": [
+        "proof"
+      ],
+      "available": true
+    },
+    {
+      "family": "事实批次",
+      "occupied_by": [
+        "patch"
+      ],
+      "available": true
+    },
+    {
+      "family": "关系签名核对",
+      "occupied_by": [
+        "compare"
+      ],
+      "available": true
+    },
+    {
+      "family": "运行句柄",
+      "occupied_by": [
+        "receipt"
+      ],
+      "available": true
+    },
+    {
+      "family": "规范输入指纹",
+      "occupied_by": [
+        "receipt"
+      ],
+      "available": true
+    },
+    {
+      "family": "复算结果承诺",
+      "occupied_by": [
+        "replay"
+      ],
+      "available": true
+    },
+    {
+      "family": "类型化行读取",
+      "occupied_by": [
+        "probe"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "grounding",
+      "anchor": "yunstep/document.py validate_rules",
+      "entry": "compile",
+      "distinct_outcome": "提前发现两套输入声明下的变量不兼容",
+      "mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ]
+    },
+    {
+      "id": "signed-dependencies",
+      "anchor": "yunstep/strata.py relation_levels",
+      "entry": "plan",
+      "distinct_outcome": "区分分层阻断和正循环",
+      "mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ]
+    },
+    {
+      "id": "closed-layer",
+      "anchor": "yunstep/join.py evaluate",
+      "entry": "execute",
+      "distinct_outcome": "递归达成后可以消费稳定低层",
+      "mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    {
+      "id": "join-binders",
+      "anchor": "yunstep/join.py candidates",
+      "entry": "execute",
+      "distinct_outcome": "支持不同命中形状的候选连接",
+      "mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ]
+    },
+    {
+      "id": "meter",
+      "anchor": "yunstep/budget.py evaluate",
+      "entry": "execute",
+      "distinct_outcome": "预算耗尽与成功可区分",
+      "mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    {
+      "id": "relation-order",
+      "anchor": "yunstep/results.py page",
+      "entry": "relation",
+      "distinct_outcome": "支持跨计算的确定性结果查阅",
+      "mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ]
+    },
+    {
+      "id": "proof-root",
+      "anchor": "yunstep/explain.py explain",
+      "entry": "proof",
+      "distinct_outcome": "可继续追问成立行的正向依据",
+      "mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ]
+    },
+    {
+      "id": "negative-reason",
+      "anchor": "yunstep/results.py probe",
+      "entry": "probe",
+      "distinct_outcome": "可继续说明是什么条件阻止了推导",
+      "mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    {
+      "id": "proof-budget",
+      "anchor": "yunstep/explain.py explain",
+      "entry": "proof",
+      "distinct_outcome": "用户可依额度继续追查证据",
+      "mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ]
+    },
+    {
+      "id": "fact-changes",
+      "anchor": "yunstep/changes.py revise",
+      "entry": "patch",
+      "distinct_outcome": "变更后复算可产生相反下游变化",
+      "mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    {
+      "id": "schema-compare",
+      "anchor": "yunstep/differences.py compare",
+      "entry": "compare",
+      "distinct_outcome": "相同字段形状才能做集合差",
+      "mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ]
+    },
+    {
+      "id": "retention",
+      "anchor": "yunstep/runs.py publish",
+      "entry": "receipt",
+      "distinct_outcome": "可导出还保留的运行供独立复算",
+      "mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    {
+      "id": "canonical-doc",
+      "anchor": "yunstep/document.py input_identity",
+      "entry": "receipt",
+      "distinct_outcome": "可独立验证输入等价性",
+      "mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ]
+    },
+    {
+      "id": "replay-result",
+      "anchor": "yunstep/receipts.py replay",
+      "entry": "replay",
+      "distinct_outcome": "能与结果级验证手段衔接",
+      "mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ]
+    },
+    {
+      "id": "model-reader",
+      "anchor": "yunstep/results.py inspected_row",
+      "entry": "probe",
+      "distinct_outcome": "有稳定类型的关系探针可供其他消费",
+      "mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ]
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "compile",
+      "description": "重复变量类型必须统一，合法变量需由正文字绑定",
+      "observable_failure": "自由变量进入推导或在任意时点绑定"
+    },
+    {
+      "workflow_id": "plan",
+      "description": "正循环合法且负体必须来自封闭低层",
+      "observable_failure": "负环进入执行，或普通递归也被拒绝"
+    },
+    {
+      "workflow_id": "execute",
+      "description": "本轮可见性只取轮开始前，预算必须覆盖真正收敛",
+      "observable_failure": "部分模型被发布成稳定结论"
+    },
+    {
+      "workflow_id": "relation",
+      "description": "浏览位置属于同一已封闭运行和关系",
+      "observable_failure": "跨页顺序因内部遍历不同发生变化"
+    },
+    {
+      "workflow_id": "proof",
+      "description": "首次证明有根，省略不同于低层缺席",
+      "observable_failure": "消费者误认循环、分页缺失或省略为真实负证据"
+    },
+    {
+      "workflow_id": "probe",
+      "description": "只有完整执行的集合能回答缺席",
+      "observable_failure": "把未知、无效输入和确证缺席汇合"
+    },
+    {
+      "workflow_id": "patch",
+      "description": "候选会跨负依赖翻转，只有新模型完成才登记",
+      "observable_failure": "修改旧事实或留下半批运行"
+    },
+    {
+      "workflow_id": "compare",
+      "description": "显示样本额度和集合总数分别计算",
+      "observable_failure": "截断样本当作总数或不同签名行被误配"
+    },
+    {
+      "workflow_id": "receipt",
+      "description": "导出的输入与运行计算时的源一致",
+      "observable_failure": "拿编辑器当前输入替换运行真实输入"
+    },
+    {
+      "workflow_id": "replay",
+      "description": "复算不依赖源运行句柄与原实例状态",
+      "observable_failure": "采信原生产者的结果声明或先发布再核验"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "grounding-1",
+      "task_type": "功能开发",
+      "capability_family": "规则变量",
+      "subject": "规则变量",
+      "state": "类型与安全性已核验",
+      "invariant": "同变量的字段类型和正体绑定必须贯通",
+      "observable": "独立可导出的批量规则签名校验",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/compile_rules.py"
+        ],
+        "functions": [
+          "validate_rules"
+        ]
+      },
+      "extension_seam_id": "grounding"
+    },
+    {
+      "id": "grounding-2",
+      "task_type": "功能优化",
+      "capability_family": "规则变量",
+      "subject": "规则变量",
+      "state": "类型与安全性已核验",
+      "invariant": "同变量的字段类型和正体绑定必须贯通",
+      "observable": "错误同时触发时保持多条定位可对应原编辑行",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/compile_rules.py"
+        ],
+        "functions": [
+          "validate_rules"
+        ]
+      },
+      "workflow_ids": [
+        "compile"
+      ]
+    },
+    {
+      "id": "grounding-3",
+      "task_type": "代码重构",
+      "capability_family": "规则变量",
+      "subject": "规则变量",
+      "state": "类型与安全性已核验",
+      "invariant": "同变量的字段类型和正体绑定必须贯通",
+      "observable": "语法位置到规则诊断的职责迁移",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/compile_rules.py"
+        ],
+        "functions": [
+          "validate_rules"
+        ]
+      },
+      "workflow_ids": [
+        "compile"
+      ]
+    },
+    {
+      "id": "grounding-4",
+      "task_type": "质量保障",
+      "capability_family": "规则变量",
+      "subject": "规则变量",
+      "state": "类型与安全性已核验",
+      "invariant": "同变量的字段类型和正体绑定必须贯通",
+      "observable": "生成异型与合法重复变量的独立反例",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/compile_rules.py"
+        ],
+        "functions": [
+          "validate_rules"
+        ]
+      },
+      "workflow_ids": [
+        "compile"
+      ]
+    },
+    {
+      "id": "grounding-5",
+      "task_type": "技术讨论",
+      "capability_family": "规则变量",
+      "subject": "规则变量",
+      "state": "类型与安全性已核验",
+      "invariant": "同变量的字段类型和正体绑定必须贯通",
+      "observable": "比较变量安全校验在组合前或后承担的职责",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/compile_rules.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/compile_rules.py"
+        ],
+        "functions": [
+          "validate_rules"
+        ]
+      },
+      "workflow_ids": [
+        "compile"
+      ]
+    },
+    {
+      "id": "signed-dependencies-1",
+      "task_type": "功能开发",
+      "capability_family": "正负依赖",
+      "subject": "正负依赖",
+      "state": "层计划待编译",
+      "invariant": "负边严格跨层且不会回到自身",
+      "observable": "可链接独立命名规则单元并检测组合后负环",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/strata.py",
+          "yunstep/planning.py"
+        ],
+        "functions": [
+          "relation_levels"
+        ]
+      },
+      "extension_seam_id": "signed-dependencies"
+    },
+    {
+      "id": "signed-dependencies-2",
+      "task_type": "功能优化",
+      "capability_family": "正负依赖",
+      "subject": "正负依赖",
+      "state": "层计划待编译",
+      "invariant": "负边严格跨层且不会回到自身",
+      "observable": "计划对照标记导致层号整体改变的边",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/strata.py",
+          "yunstep/planning.py"
+        ],
+        "functions": [
+          "relation_levels"
+        ]
+      },
+      "workflow_ids": [
+        "plan"
+      ]
+    },
+    {
+      "id": "signed-dependencies-3",
+      "task_type": "代码重构",
+      "capability_family": "正负依赖",
+      "subject": "正负依赖",
+      "state": "层计划待编译",
+      "invariant": "负边严格跨层且不会回到自身",
+      "observable": "分离依赖图构造与层序求解的输入约定",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/strata.py",
+          "yunstep/planning.py"
+        ],
+        "functions": [
+          "relation_levels"
+        ]
+      },
+      "workflow_ids": [
+        "plan"
+      ]
+    },
+    {
+      "id": "signed-dependencies-4",
+      "task_type": "质量保障",
+      "capability_family": "正负依赖",
+      "subject": "正负依赖",
+      "state": "层计划待编译",
+      "invariant": "负边严格跨层且不会回到自身",
+      "observable": "独立辨别严格层次约束与多余层号",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/strata.py",
+          "yunstep/planning.py"
+        ],
+        "functions": [
+          "relation_levels"
+        ]
+      },
+      "workflow_ids": [
+        "plan"
+      ]
+    },
+    {
+      "id": "signed-dependencies-5",
+      "task_type": "技术讨论",
+      "capability_family": "正负依赖",
+      "subject": "正负依赖",
+      "state": "层计划待编译",
+      "invariant": "负边严格跨层且不会回到自身",
+      "observable": "比较按全图和按强连通区域维护依赖时的代价",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/strata.py",
+          "yunstep/planning.py"
+        ],
+        "functions": [
+          "relation_levels"
+        ]
+      },
+      "workflow_ids": [
+        "plan"
+      ]
+    },
+    {
+      "id": "closed-layer-1",
+      "task_type": "功能开发",
+      "capability_family": "封闭层",
+      "subject": "封闭层",
+      "state": "正循环完成后",
+      "invariant": "低层完成前不能把其缺席用于派生",
+      "observable": "在稳定输入消费者中增加有空组语义的规则聚合",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "extension_seam_id": "closed-layer"
+    },
+    {
+      "id": "closed-layer-2",
+      "task_type": "功能优化",
+      "capability_family": "封闭层",
+      "subject": "封闭层",
+      "state": "正循环完成后",
+      "invariant": "低层完成前不能把其缺席用于派生",
+      "observable": "重新安排已有运行的逐层预算并给出可比计量",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "closed-layer-3",
+      "task_type": "代码重构",
+      "capability_family": "封闭层",
+      "subject": "封闭层",
+      "state": "正循环完成后",
+      "invariant": "低层完成前不能把其缺席用于派生",
+      "observable": "把层终止信号与单条规则求值拆开",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "closed-layer-4",
+      "task_type": "质量保障",
+      "capability_family": "封闭层",
+      "subject": "封闭层",
+      "state": "正循环完成后",
+      "invariant": "低层完成前不能把其缺席用于派生",
+      "observable": "验证临界负条件迟至最后一轮失效",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "closed-layer-5",
+      "task_type": "技术讨论",
+      "capability_family": "封闭层",
+      "subject": "封闭层",
+      "state": "正循环完成后",
+      "invariant": "低层完成前不能把其缺席用于派生",
+      "observable": "比较一层含多个正环时拆分执行单元的取舍",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "join-binders-1",
+      "task_type": "功能开发",
+      "capability_family": "正连接",
+      "subject": "正连接",
+      "state": "一轮中的部分绑定",
+      "invariant": "绑定不会逃出当前候选分支",
+      "observable": "加入能约束多个位置的范围查询执行能力",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/binding.py"
+        ],
+        "functions": [
+          "candidates"
+        ]
+      },
+      "extension_seam_id": "join-binders"
+    },
+    {
+      "id": "join-binders-2",
+      "task_type": "功能优化",
+      "capability_family": "正连接",
+      "subject": "正连接",
+      "state": "一轮中的部分绑定",
+      "invariant": "绑定不会逃出当前候选分支",
+      "observable": "现有运行按真实命中与扫描分别显示代价",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/binding.py"
+        ],
+        "functions": [
+          "candidates"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "join-binders-3",
+      "task_type": "代码重构",
+      "capability_family": "正连接",
+      "subject": "正连接",
+      "state": "一轮中的部分绑定",
+      "invariant": "绑定不会逃出当前候选分支",
+      "observable": "明确候选枚举和绑定计算的契约",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/binding.py"
+        ],
+        "functions": [
+          "candidates"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "join-binders-4",
+      "task_type": "质量保障",
+      "capability_family": "正连接",
+      "subject": "正连接",
+      "state": "一轮中的部分绑定",
+      "invariant": "绑定不会逃出当前候选分支",
+      "observable": "验证位置重复和连接顺序重排后的等价性",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/binding.py"
+        ],
+        "functions": [
+          "candidates"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "join-binders-5",
+      "task_type": "技术讨论",
+      "capability_family": "正连接",
+      "subject": "正连接",
+      "state": "一轮中的部分绑定",
+      "invariant": "绑定不会逃出当前候选分支",
+      "observable": "用长链与无关扇出量化列索引与重排取舍",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/join.py",
+        "yunstep/binding.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/join.py",
+          "yunstep/binding.py"
+        ],
+        "functions": [
+          "candidates"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "meter-1",
+      "task_type": "功能开发",
+      "capability_family": "计算额度",
+      "subject": "计算额度",
+      "state": "最后一步可能不足",
+      "invariant": "所有消耗次数按已尝试事件计算",
+      "observable": "独立运行多项绑定探针并在共享预算下返回真值",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/budget.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "extension_seam_id": "meter"
+    },
+    {
+      "id": "meter-2",
+      "task_type": "功能优化",
+      "capability_family": "计算额度",
+      "subject": "计算额度",
+      "state": "最后一步可能不足",
+      "invariant": "所有消耗次数按已尝试事件计算",
+      "observable": "在旧事实变更入口接收带守卫的预算约束",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/budget.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "meter-3",
+      "task_type": "代码重构",
+      "capability_family": "计算额度",
+      "subject": "计算额度",
+      "state": "最后一步可能不足",
+      "invariant": "所有消耗次数按已尝试事件计算",
+      "observable": "把候选检查资源策略从轮次发布抽离",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/budget.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "meter-4",
+      "task_type": "质量保障",
+      "capability_family": "计算额度",
+      "subject": "计算额度",
+      "state": "最后一步可能不足",
+      "invariant": "所有消耗次数按已尝试事件计算",
+      "observable": "核对精确到一次候选的收敛边界",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/budget.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "meter-5",
+      "task_type": "技术讨论",
+      "capability_family": "计算额度",
+      "subject": "计算额度",
+      "state": "最后一步可能不足",
+      "invariant": "所有消耗次数按已尝试事件计算",
+      "observable": "比较候选预算、公平分配和内存阈值对一次计算的影响",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/budget.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/budget.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "evaluate"
+        ]
+      },
+      "workflow_ids": [
+        "execute"
+      ]
+    },
+    {
+      "id": "relation-order-1",
+      "task_type": "功能开发",
+      "capability_family": "结果分页",
+      "subject": "结果分页",
+      "state": "仍保留的运行",
+      "invariant": "有序结果页一直属于同一封闭模型",
+      "observable": "从封闭结果生成具备多关系约束的报告视图",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/runs.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "extension_seam_id": "relation-order"
+    },
+    {
+      "id": "relation-order-2",
+      "task_type": "功能优化",
+      "capability_family": "结果分页",
+      "subject": "结果分页",
+      "state": "仍保留的运行",
+      "invariant": "有序结果页一直属于同一封闭模型",
+      "observable": "跨多个连续页验证并恢复稳定定位",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/runs.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "relation"
+      ]
+    },
+    {
+      "id": "relation-order-3",
+      "task_type": "代码重构",
+      "capability_family": "结果分页",
+      "subject": "结果分页",
+      "state": "仍保留的运行",
+      "invariant": "有序结果页一直属于同一封闭模型",
+      "observable": "将顺序键语义与 HTTP 页参数适配解耦",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/runs.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "relation"
+      ]
+    },
+    {
+      "id": "relation-order-4",
+      "task_type": "质量保障",
+      "capability_family": "结果分页",
+      "subject": "结果分页",
+      "state": "仍保留的运行",
+      "invariant": "有序结果页一直属于同一封闭模型",
+      "observable": "交叉验证数字排序、布尔排序和跨页唯一性",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/runs.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "relation"
+      ]
+    },
+    {
+      "id": "relation-order-5",
+      "task_type": "技术讨论",
+      "capability_family": "结果分页",
+      "subject": "结果分页",
+      "state": "仍保留的运行",
+      "invariant": "有序结果页一直属于同一封闭模型",
+      "observable": "评估冻结顺序索引和请求时排序的收益边界",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/runs.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "relation"
+      ]
+    },
+    {
+      "id": "proof-root-1",
+      "task_type": "功能开发",
+      "capability_family": "正推导见证",
+      "subject": "正推导见证",
+      "state": "行成立且有多个支持",
+      "invariant": "首条记录不足以描述全部支持",
+      "observable": "增加跨多个目标的最小共同事实集解释",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/witness.py",
+          "yunstep/join.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "extension_seam_id": "proof-root"
+    },
+    {
+      "id": "proof-root-2",
+      "task_type": "功能优化",
+      "capability_family": "正推导见证",
+      "subject": "正推导见证",
+      "state": "行成立且有多个支持",
+      "invariant": "首条记录不足以描述全部支持",
+      "observable": "对照仍成立但事实支撑来源发生改变的行",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/witness.py",
+          "yunstep/join.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-root-3",
+      "task_type": "代码重构",
+      "capability_family": "正推导见证",
+      "subject": "正推导见证",
+      "state": "行成立且有多个支持",
+      "invariant": "首条记录不足以描述全部支持",
+      "observable": "把证明图呈现与推导历史的引用格式分开",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/witness.py",
+          "yunstep/join.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-root-4",
+      "task_type": "质量保障",
+      "capability_family": "正推导见证",
+      "subject": "正推导见证",
+      "state": "行成立且有多个支持",
+      "invariant": "首条记录不足以描述全部支持",
+      "observable": "核查每一正边先于头出现且能抵达原始事实",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/witness.py",
+          "yunstep/join.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-root-5",
+      "task_type": "技术讨论",
+      "capability_family": "正推导见证",
+      "subject": "正推导见证",
+      "state": "行成立且有多个支持",
+      "invariant": "首条记录不足以描述全部支持",
+      "observable": "比较保存正依据和查询时重提取的资源代价",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/witness.py",
+        "yunstep/join.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/witness.py",
+          "yunstep/join.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "negative-reason-1",
+      "task_type": "功能开发",
+      "capability_family": "缺席探针",
+      "subject": "缺席探针",
+      "state": "已封闭但没有目标行",
+      "invariant": "空行不能拿无根循环当成立证据",
+      "observable": "给缺席目标生成有界阻断分支解释",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/explain.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "probe"
+        ]
+      },
+      "extension_seam_id": "negative-reason"
+    },
+    {
+      "id": "negative-reason-2",
+      "task_type": "功能优化",
+      "capability_family": "缺席探针",
+      "subject": "缺席探针",
+      "state": "已封闭但没有目标行",
+      "invariant": "空行不能拿无根循环当成立证据",
+      "observable": "在既有探针工作流给出批内有根和无根的分组结果",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/explain.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "probe"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "negative-reason-3",
+      "task_type": "代码重构",
+      "capability_family": "缺席探针",
+      "subject": "缺席探针",
+      "state": "已封闭但没有目标行",
+      "invariant": "空行不能拿无根循环当成立证据",
+      "observable": "将探针类型检查和封闭真值读取职责分开",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/explain.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "probe"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "negative-reason-4",
+      "task_type": "质量保障",
+      "capability_family": "缺席探针",
+      "subject": "缺席探针",
+      "state": "已封闭但没有目标行",
+      "invariant": "空行不能拿无根循环当成立证据",
+      "observable": "独立证实无根环无法自启动且错误负证据不被接收",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/explain.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "probe"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "negative-reason-5",
+      "task_type": "技术讨论",
+      "capability_family": "缺席探针",
+      "subject": "缺席探针",
+      "state": "已封闭但没有目标行",
+      "invariant": "空行不能拿无根循环当成立证据",
+      "observable": "评估导出完整封闭关系和按需解释缺席的证据强度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/explain.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "probe"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "proof-budget-1",
+      "task_type": "功能开发",
+      "capability_family": "证明浏览",
+      "subject": "证明浏览",
+      "state": "展开被节点额度截断",
+      "invariant": "有节点链接与被省略的链接具备不同含义",
+      "observable": "生成不超过限制的多目标证明包并选择共享子图",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/validation.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "extension_seam_id": "proof-budget"
+    },
+    {
+      "id": "proof-budget-2",
+      "task_type": "功能优化",
+      "capability_family": "证明浏览",
+      "subject": "证明浏览",
+      "state": "展开被节点额度截断",
+      "invariant": "有节点链接与被省略的链接具备不同含义",
+      "observable": "递进浏览时保留已定位的共享支撑节点",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/validation.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-budget-3",
+      "task_type": "代码重构",
+      "capability_family": "证明浏览",
+      "subject": "证明浏览",
+      "state": "展开被节点额度截断",
+      "invariant": "有节点链接与被省略的链接具备不同含义",
+      "observable": "分开节点遍历和序列化标识分配",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/validation.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-budget-4",
+      "task_type": "质量保障",
+      "capability_family": "证明浏览",
+      "subject": "证明浏览",
+      "state": "展开被节点额度截断",
+      "invariant": "有节点链接与被省略的链接具备不同含义",
+      "observable": "检查相同引用在缩减额度下不虚增省略计数",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/validation.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "proof-budget-5",
+      "task_type": "技术讨论",
+      "capability_family": "证明浏览",
+      "subject": "证明浏览",
+      "state": "展开被节点额度截断",
+      "invariant": "有节点链接与被省略的链接具备不同含义",
+      "observable": "比较层次展开和沿优先分支展开的定位成本",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "yunstep/explain.py",
+        "yunstep/validation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/explain.py",
+          "yunstep/validation.py"
+        ],
+        "functions": [
+          "explain"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "fact-changes-1",
+      "task_type": "功能开发",
+      "capability_family": "事实批次",
+      "subject": "事实批次",
+      "state": "同批包含撤去和新增",
+      "invariant": "失败不能改变父运行或发布部分事实",
+      "observable": "基于多个候选变更产生能满足目标的受限假设演练",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/changes.py",
+          "yunstep/workbench.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "revise"
+        ]
+      },
+      "extension_seam_id": "fact-changes"
+    },
+    {
+      "id": "fact-changes-2",
+      "task_type": "功能优化",
+      "capability_family": "事实批次",
+      "subject": "事实批次",
+      "state": "同批包含撤去和新增",
+      "invariant": "失败不能改变父运行或发布部分事实",
+      "observable": "保留不受影响的求值成果并完成经守卫的修订",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/changes.py",
+          "yunstep/workbench.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "revise"
+        ]
+      },
+      "workflow_ids": [
+        "patch"
+      ]
+    },
+    {
+      "id": "fact-changes-3",
+      "task_type": "代码重构",
+      "capability_family": "事实批次",
+      "subject": "事实批次",
+      "state": "同批包含撤去和新增",
+      "invariant": "失败不能改变父运行或发布部分事实",
+      "observable": "拆分输入冲突检测和已验证事实的应用责任",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/changes.py",
+          "yunstep/workbench.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "revise"
+        ]
+      },
+      "workflow_ids": [
+        "patch"
+      ]
+    },
+    {
+      "id": "fact-changes-4",
+      "task_type": "质量保障",
+      "capability_family": "事实批次",
+      "subject": "事实批次",
+      "state": "同批包含撤去和新增",
+      "invariant": "失败不能改变父运行或发布部分事实",
+      "observable": "用同结果计数构造错误支撑残留与正确结果并比较",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/changes.py",
+          "yunstep/workbench.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "revise"
+        ]
+      },
+      "workflow_ids": [
+        "patch"
+      ]
+    },
+    {
+      "id": "fact-changes-5",
+      "task_type": "技术讨论",
+      "capability_family": "事实批次",
+      "subject": "事实批次",
+      "state": "同批包含撤去和新增",
+      "invariant": "失败不能改变父运行或发布部分事实",
+      "observable": "比较按受影响层重算和带支持计数维护的安全边界",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "yunstep/changes.py",
+        "yunstep/workbench.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/changes.py",
+          "yunstep/workbench.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "revise"
+        ]
+      },
+      "workflow_ids": [
+        "patch"
+      ]
+    },
+    {
+      "id": "schema-compare-1",
+      "task_type": "功能开发",
+      "capability_family": "关系签名核对",
+      "subject": "关系签名核对",
+      "state": "同名结果候选",
+      "invariant": "列名位置与类型联合决定行可否比较",
+      "observable": "允许用声明投影构建跨关系语义对照",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/differences.py",
+          "yunstep/results.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "extension_seam_id": "schema-compare"
+    },
+    {
+      "id": "schema-compare-2",
+      "task_type": "功能优化",
+      "capability_family": "关系签名核对",
+      "subject": "关系签名核对",
+      "state": "同名结果候选",
+      "invariant": "列名位置与类型联合决定行可否比较",
+      "observable": "对递归产生的对照样本增加可复查定位保证",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/differences.py",
+          "yunstep/results.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "schema-compare-3",
+      "task_type": "代码重构",
+      "capability_family": "关系签名核对",
+      "subject": "关系签名核对",
+      "state": "同名结果候选",
+      "invariant": "列名位置与类型联合决定行可否比较",
+      "observable": "从差集算法剥离兼容性判定职责",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/differences.py",
+          "yunstep/results.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "schema-compare-4",
+      "task_type": "质量保障",
+      "capability_family": "关系签名核对",
+      "subject": "关系签名核对",
+      "state": "同名结果候选",
+      "invariant": "列名位置与类型联合决定行可否比较",
+      "observable": "用列顺序互换但样本相同的材料检测伪兼容",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/differences.py",
+          "yunstep/results.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "schema-compare-5",
+      "task_type": "技术讨论",
+      "capability_family": "关系签名核对",
+      "subject": "关系签名核对",
+      "state": "同名结果候选",
+      "invariant": "列名位置与类型联合决定行可否比较",
+      "observable": "分析不同类型演进方式对历史集合比较的影响",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "yunstep/differences.py",
+        "yunstep/results.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/differences.py",
+          "yunstep/results.py"
+        ],
+        "functions": [
+          "compare"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "retention-1",
+      "task_type": "功能开发",
+      "capability_family": "运行句柄",
+      "subject": "运行句柄",
+      "state": "容量到期",
+      "invariant": "旧句柄不能用其他运行替代",
+      "observable": "在独立空间登记多次运行的血缘目录",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/runs.py",
+          "yunstep/workbench.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "extension_seam_id": "retention"
+    },
+    {
+      "id": "retention-2",
+      "task_type": "功能优化",
+      "capability_family": "运行句柄",
+      "subject": "运行句柄",
+      "state": "容量到期",
+      "invariant": "旧句柄不能用其他运行替代",
+      "observable": "更换观察运行时恢复旧运行上正在查看的证据上下文",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/runs.py",
+          "yunstep/workbench.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "retention-3",
+      "task_type": "代码重构",
+      "capability_family": "运行句柄",
+      "subject": "运行句柄",
+      "state": "容量到期",
+      "invariant": "旧句柄不能用其他运行替代",
+      "observable": "分开运行保留策略和计算登记的原子接口",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/runs.py",
+          "yunstep/workbench.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "retention-4",
+      "task_type": "质量保障",
+      "capability_family": "运行句柄",
+      "subject": "运行句柄",
+      "state": "容量到期",
+      "invariant": "旧句柄不能用其他运行替代",
+      "observable": "并发读取发生逐出后校验已取得模型仍一致",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/runs.py",
+          "yunstep/workbench.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "retention-5",
+      "task_type": "技术讨论",
+      "capability_family": "运行句柄",
+      "subject": "运行句柄",
+      "state": "容量到期",
+      "invariant": "旧句柄不能用其他运行替代",
+      "observable": "比较按句柄和按内容保留同值运行的后果",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/runs.py",
+          "yunstep/workbench.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "publish"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "canonical-doc-1",
+      "task_type": "功能开发",
+      "capability_family": "规范输入指纹",
+      "subject": "规范输入指纹",
+      "state": "内容已规范化",
+      "invariant": "源行顺序不属于输入身份，规则文字顺序仍保存",
+      "observable": "对两类规则文档定义基于约束而非字节的结构等价值",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/fingerprints.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "input_identity"
+        ]
+      },
+      "extension_seam_id": "canonical-doc"
+    },
+    {
+      "id": "canonical-doc-2",
+      "task_type": "功能优化",
+      "capability_family": "规范输入指纹",
+      "subject": "规范输入指纹",
+      "state": "内容已规范化",
+      "invariant": "源行顺序不属于输入身份，规则文字顺序仍保存",
+      "observable": "维护能进行分段交接的规范输入和凭证兼容",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/fingerprints.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "input_identity"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "canonical-doc-3",
+      "task_type": "代码重构",
+      "capability_family": "规范输入指纹",
+      "subject": "规范输入指纹",
+      "state": "内容已规范化",
+      "invariant": "源行顺序不属于输入身份，规则文字顺序仍保存",
+      "observable": "将编码规范契约与哈希实现隔开",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/fingerprints.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "input_identity"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "canonical-doc-4",
+      "task_type": "质量保障",
+      "capability_family": "规范输入指纹",
+      "subject": "规范输入指纹",
+      "state": "内容已规范化",
+      "invariant": "源行顺序不属于输入身份，规则文字顺序仍保存",
+      "observable": "使用不同对象顺序、转义和 Unicode 构造验算证据",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/fingerprints.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "input_identity"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "canonical-doc-5",
+      "task_type": "技术讨论",
+      "capability_family": "规范输入指纹",
+      "subject": "规范输入指纹",
+      "state": "内容已规范化",
+      "invariant": "源行顺序不属于输入身份，规则文字顺序仍保存",
+      "observable": "比较整体和按关系分块时的指纹身份影响",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "yunstep/document.py",
+        "yunstep/fingerprints.py",
+        "yunstep/receipts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/document.py",
+          "yunstep/fingerprints.py",
+          "yunstep/receipts.py"
+        ],
+        "functions": [
+          "input_identity"
+        ]
+      },
+      "workflow_ids": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "replay-result-1",
+      "task_type": "功能开发",
+      "capability_family": "复算结果承诺",
+      "subject": "复算结果承诺",
+      "state": "输入已验而结果待验",
+      "invariant": "仅同一结果摘要能登记为旧凭证的复算",
+      "observable": "接收异构实现生成的逐关系结果承诺并复核",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/receipts.py",
+          "yunstep/fingerprints.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "replay"
+        ]
+      },
+      "extension_seam_id": "replay-result"
+    },
+    {
+      "id": "replay-result-2",
+      "task_type": "功能优化",
+      "capability_family": "复算结果承诺",
+      "subject": "复算结果承诺",
+      "state": "输入已验而结果待验",
+      "invariant": "仅同一结果摘要能登记为旧凭证的复算",
+      "observable": "复算补足前允许找出缺段但不登记部分运行",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/receipts.py",
+          "yunstep/fingerprints.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "replay"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "replay-result-3",
+      "task_type": "代码重构",
+      "capability_family": "复算结果承诺",
+      "subject": "复算结果承诺",
+      "state": "输入已验而结果待验",
+      "invariant": "仅同一结果摘要能登记为旧凭证的复算",
+      "observable": "分离验证取得模型与发布运行的责任",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/receipts.py",
+          "yunstep/fingerprints.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "replay"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "replay-result-4",
+      "task_type": "质量保障",
+      "capability_family": "复算结果承诺",
+      "subject": "复算结果承诺",
+      "state": "输入已验而结果待验",
+      "invariant": "仅同一结果摘要能登记为旧凭证的复算",
+      "observable": "区分输入位变与求值差导致的两类凭证不匹配",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/receipts.py",
+          "yunstep/fingerprints.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "replay"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "replay-result-5",
+      "task_type": "技术讨论",
+      "capability_family": "复算结果承诺",
+      "subject": "复算结果承诺",
+      "state": "输入已验而结果待验",
+      "invariant": "仅同一结果摘要能登记为旧凭证的复算",
+      "observable": "确定不同执行器下应冻结的结果与证据字段范围",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py",
+        "yunstep/fixpoint.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/receipts.py",
+          "yunstep/fingerprints.py",
+          "yunstep/fixpoint.py"
+        ],
+        "functions": [
+          "replay"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "model-reader-1",
+      "task_type": "功能开发",
+      "capability_family": "类型化行读取",
+      "subject": "类型化行读取",
+      "state": "外部值等待解释",
+      "invariant": "布尔、数值和文本的声明类型保持独立",
+      "observable": "定义跨输入的参数化规则目标并维护类型约束",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/contracts.py",
+          "yunstep/fingerprints.py"
+        ],
+        "functions": [
+          "inspected_row"
+        ]
+      },
+      "extension_seam_id": "model-reader"
+    },
+    {
+      "id": "model-reader-2",
+      "task_type": "功能优化",
+      "capability_family": "类型化行读取",
+      "subject": "类型化行读取",
+      "state": "外部值等待解释",
+      "invariant": "布尔、数值和文本的声明类型保持独立",
+      "observable": "保持已有探针真值同时允许可验证的复合行查询",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/contracts.py",
+          "yunstep/fingerprints.py"
+        ],
+        "functions": [
+          "inspected_row"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "model-reader-3",
+      "task_type": "代码重构",
+      "capability_family": "类型化行读取",
+      "subject": "类型化行读取",
+      "state": "外部值等待解释",
+      "invariant": "布尔、数值和文本的声明类型保持独立",
+      "observable": "统一内部行类型标注和外部 JSON 编码边界",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/contracts.py",
+          "yunstep/fingerprints.py"
+        ],
+        "functions": [
+          "inspected_row"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "model-reader-4",
+      "task_type": "质量保障",
+      "capability_family": "类型化行读取",
+      "subject": "类型化行读取",
+      "state": "外部值等待解释",
+      "invariant": "布尔、数值和文本的声明类型保持独立",
+      "observable": "验证 bool 和 0、1 绝不会在同一关系错配",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/contracts.py",
+          "yunstep/fingerprints.py"
+        ],
+        "functions": [
+          "inspected_row"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    },
+    {
+      "id": "model-reader-5",
+      "task_type": "技术讨论",
+      "capability_family": "类型化行读取",
+      "subject": "类型化行读取",
+      "state": "外部值等待解释",
+      "invariant": "布尔、数值和文本的声明类型保持独立",
+      "observable": "比较预解析查询参数与每次读模型都重验证的责任边界",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "yunstep/results.py",
+        "yunstep/contracts.py",
+        "yunstep/fingerprints.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "yunstep/results.py",
+          "yunstep/contracts.py",
+          "yunstep/fingerprints.py"
+        ],
+        "functions": [
+          "inspected_row"
+        ]
+      },
+      "workflow_ids": [
+        "probe"
+      ]
+    }
+  ]
+}

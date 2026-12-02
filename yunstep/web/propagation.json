@@ -1,0 +1,25 @@
+{
+  "relations": [
+    {"name":"source","role":"input","columns":[{"name":"station","type":"text"},{"name":"channel","type":"text"}]},
+    {"name":"path","role":"input","columns":[{"name":"origin","type":"text"},{"name":"target","type":"text"}]},
+    {"name":"offline","role":"input","columns":[{"name":"station","type":"text"}]},
+    {"name":"station","role":"input","columns":[{"name":"station","type":"text"}]},
+    {"name":"awake","role":"derived","columns":[{"name":"station","type":"text"}]},
+    {"name":"emits","role":"derived","columns":[{"name":"station","type":"text"},{"name":"channel","type":"text"}]},
+    {"name":"audible","role":"derived","columns":[{"name":"station","type":"text"}]},
+    {"name":"silent","role":"derived","columns":[{"name":"station","type":"text"}]}
+  ],
+  "facts": {
+    "source":[["hub","timing"],["hub","sync"],["ridge","timing"]],
+    "path":[["hub","relay"],["hub","spur"],["relay","ridge"],["spur","ridge"],["ridge","relay"],["ridge","gorge"],["gorge","valley"],["cold","dusk"],["dusk","cold"]],
+    "offline":[["gorge"]],
+    "station":[["hub"],["relay"],["spur"],["ridge"],["gorge"],["valley"],["cold"],["dusk"]]
+  },
+  "rules": [
+    {"id":"awake_station","head":{"relation":"awake","terms":["?s"]},"body":[{"relation":"station","terms":["?s"]},{"relation":"offline","terms":["?s"],"not":true}]},
+    {"id":"seed_signal","head":{"relation":"emits","terms":["?s","?c"]},"body":[{"relation":"source","terms":["?s","?c"]},{"relation":"awake","terms":["?s"]}]},
+    {"id":"pass_signal","head":{"relation":"emits","terms":["?to","?c"]},"body":[{"relation":"emits","terms":["?from","?c"]},{"relation":"path","terms":["?from","?to"]},{"relation":"awake","terms":["?to"]}]},
+    {"id":"hear_any","head":{"relation":"audible","terms":["?s"]},"body":[{"relation":"emits","terms":["?s","?c"]}]},
+    {"id":"silent_station","head":{"relation":"silent","terms":["?s"]},"body":[{"relation":"station","terms":["?s"]},{"relation":"audible","terms":["?s"],"not":true}]}
+  ]
+}

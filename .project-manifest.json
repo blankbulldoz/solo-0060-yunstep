@@ -1,0 +1,349 @@
+{
+  "project": "solo-0060-yunstep",
+  "project_shape": "fullstack",
+  "product": {
+    "name": "蕴阶 · 蕴阶推导引擎",
+    "description": "规则工程师提交有限关系的声明、原始元组和推导规则，服务编译带符号的依赖图并逐层计算最小不动点；工作台呈现关系结果、事实来源、轮次资源、变化与可复算凭证。演示数据为合成的遥测能力传播。",
+    "primary_interface": "中文 HTML 浏览器工作台与同源 HTTP JSON 接口",
+    "core_workflows": [
+      "取入关系与规则并验证类型和变量约束",
+      "规划关系的正依赖、负依赖和分层",
+      "运行有界逐轮求值并呈现输入与推导关系",
+      "检查结果关系的行与轮次",
+      "追踪结果行的事实见证和缺席证据",
+      "检查指定关系元组的最终成立状态",
+      "应用原始事实变更并重新计算",
+      "比较两个同形关系的结果变化",
+      "导出有内容指纹的复算凭证",
+      "重新运行凭证并核对输出指纹"
+    ]
+  },
+  "modules": [
+    {
+      "id": "http",
+      "name": "同源入口",
+      "responsibility": "校验封包并路由请求",
+      "consumers": "浏览器和自动化时序",
+      "paths": [
+        "yunstep/httpd.py",
+        "yunstep/protocol.py",
+        "yunstep/api.py",
+        "yunstep/assets.py"
+      ]
+    },
+    {
+      "id": "document",
+      "name": "类型化文档",
+      "responsibility": "声明、规则、原始事实和规范化编码",
+      "consumers": "编译、变更和凭证",
+      "paths": [
+        "yunstep/document.py",
+        "yunstep/contracts.py",
+        "yunstep/validation.py",
+        "yunstep/declarations.py",
+        "yunstep/syntax.py",
+        "yunstep/facts.py"
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "分层编译",
+      "responsibility": "规则类型安全、带符号依赖和层顺序",
+      "consumers": "计划观察与逐轮求值",
+      "paths": [
+        "yunstep/compile_rules.py",
+        "yunstep/strata.py",
+        "yunstep/planning.py"
+      ]
+    },
+    {
+      "id": "binding",
+      "name": "候选连接",
+      "responsibility": "运行时绑定、正匹配和低层缺席",
+      "consumers": "固定点协调和见证",
+      "paths": [
+        "yunstep/join.py",
+        "yunstep/binding.py",
+        "yunstep/witness.py"
+      ]
+    },
+    {
+      "id": "rounds",
+      "name": "固定点执行",
+      "responsibility": "层屏障、逐轮发布和计算上限",
+      "consumers": "模型读取、变更和复算",
+      "paths": [
+        "yunstep/fixpoint.py",
+        "yunstep/budget.py"
+      ]
+    },
+    {
+      "id": "observation",
+      "name": "关系观察",
+      "responsibility": "读关系、证明图、真值与差异",
+      "consumers": "前端和 HTTP 消费者",
+      "paths": [
+        "yunstep/results.py",
+        "yunstep/explain.py",
+        "yunstep/differences.py"
+      ]
+    },
+    {
+      "id": "revisions",
+      "name": "事实修订",
+      "responsibility": "批内目标检查和新事实集合",
+      "consumers": "稳定计划的再次求值",
+      "paths": [
+        "yunstep/changes.py"
+      ]
+    },
+    {
+      "id": "run-index",
+      "name": "运行索引",
+      "responsibility": "有界运行句柄与原子登记",
+      "consumers": "再次查看、差异与凭证",
+      "paths": [
+        "yunstep/runs.py",
+        "yunstep/workbench.py"
+      ]
+    },
+    {
+      "id": "exchange",
+      "name": "复算交换",
+      "responsibility": "输入与结果摘要、凭证和重算核验",
+      "consumers": "跨实例复算和对照",
+      "paths": [
+        "yunstep/receipts.py",
+        "yunstep/fingerprints.py"
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "浏览器工作台",
+      "responsibility": "编辑选择、运行切换和证据展示",
+      "consumers": "规则工程师",
+      "paths": [
+        "yunstep/web/index.html",
+        "yunstep/web/app.js",
+        "yunstep/web/render.js",
+        "yunstep/web/witness.js",
+        "yunstep/web/style.css"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "compile",
+      "name": "校验输入",
+      "entry": "POST /api/yunstep/plan",
+      "module_ids": [
+        "http",
+        "document",
+        "planner"
+      ],
+      "steps": [
+        "解码字段",
+        "解析有限类型",
+        "检查变量"
+      ],
+      "success": "得到合法规则与字段的计划",
+      "failure": "拒绝未绑定变量并给出规则位置",
+      "verification": "python3 -m examples.desk_walk compile"
+    },
+    {
+      "id": "plan",
+      "name": "编译依赖层",
+      "entry": "POST /api/yunstep/plan",
+      "module_ids": [
+        "http",
+        "document",
+        "planner"
+      ],
+      "steps": [
+        "提取正负边",
+        "检查负环",
+        "计算最小层号"
+      ],
+      "success": "返回正负依赖及三个示例层",
+      "failure": "负环拒绝并报告冲突边",
+      "verification": "python3 -m examples.desk_walk plan"
+    },
+    {
+      "id": "execute",
+      "name": "完成不动点",
+      "entry": "POST /api/yunstep/execute",
+      "module_ids": [
+        "http",
+        "document",
+        "planner",
+        "binding",
+        "rounds",
+        "run-index",
+        "exchange"
+      ],
+      "steps": [
+        "编译",
+        "逐轮候选与屏障",
+        "固定结果",
+        "发布"
+      ],
+      "success": "为每层记录最后一轮零新增",
+      "failure": "预算耗尽以结构化错误终止",
+      "verification": "python3 -m examples.desk_walk execute"
+    },
+    {
+      "id": "relation",
+      "name": "逐页读关系",
+      "entry": "POST /api/yunstep/relation",
+      "module_ids": [
+        "http",
+        "run-index",
+        "observation"
+      ],
+      "steps": [
+        "解析运行句柄",
+        "读取关系定义",
+        "按字段类型排序分页"
+      ],
+      "success": "复合行分页不重不漏",
+      "failure": "非法页大小被拒绝",
+      "verification": "python3 -m examples.desk_walk relation"
+    },
+    {
+      "id": "proof",
+      "name": "追查成立见证",
+      "entry": "POST /api/yunstep/proof",
+      "module_ids": [
+        "http",
+        "run-index",
+        "observation",
+        "binding"
+      ],
+      "steps": [
+        "确认现存元组",
+        "展开推导记录",
+        "按节点额度输出"
+      ],
+      "success": "输出原始事实与低层缺席节点",
+      "failure": "未推导目标拒绝且显示证据额度省略",
+      "verification": "python3 -m examples.desk_walk proof"
+    },
+    {
+      "id": "probe",
+      "name": "查询元组真值",
+      "entry": "POST /api/yunstep/probe",
+      "module_ids": [
+        "http",
+        "run-index",
+        "observation",
+        "document"
+      ],
+      "steps": [
+        "验证元组字段",
+        "在封闭集合查存在性",
+        "取首轮"
+      ],
+      "success": "报告已成立行与无支撑环里的缺席行",
+      "failure": "拒绝跨型元组",
+      "verification": "python3 -m examples.desk_walk probe"
+    },
+    {
+      "id": "patch",
+      "name": "修订原始事实",
+      "entry": "POST /api/yunstep/patch",
+      "module_ids": [
+        "http",
+        "run-index",
+        "revisions",
+        "planner",
+        "binding",
+        "rounds",
+        "exchange"
+      ],
+      "steps": [
+        "取运行事实",
+        "检查所有变更",
+        "用同一计划求值",
+        "发布"
+      ],
+      "success": "变更后的模型独立于原运行",
+      "failure": "冲突或预算错误保持旧运行可查",
+      "verification": "python3 -m examples.desk_walk patch"
+    },
+    {
+      "id": "compare",
+      "name": "对照关系集合",
+      "entry": "POST /api/yunstep/compare",
+      "module_ids": [
+        "http",
+        "run-index",
+        "observation"
+      ],
+      "steps": [
+        "取两次模型",
+        "核对关系签名",
+        "计算集合差"
+      ],
+      "success": "两条撤去与六条共有，采样提示截断",
+      "failure": "列签名不兼容时停止",
+      "verification": "python3 -m examples.desk_walk compare"
+    },
+    {
+      "id": "receipt",
+      "name": "导出复算凭证",
+      "entry": "POST /api/yunstep/receipt",
+      "module_ids": [
+        "http",
+        "run-index",
+        "exchange",
+        "document"
+      ],
+      "steps": [
+        "解析运行",
+        "序列化原始输入",
+        "生成版本封包"
+      ],
+      "success": "导出可独立传递的输入和双指纹",
+      "failure": "运行不存在时拒绝",
+      "verification": "python3 -m examples.desk_walk receipt"
+    },
+    {
+      "id": "replay",
+      "name": "独立复算",
+      "entry": "POST /api/yunstep/replay",
+      "module_ids": [
+        "http",
+        "exchange",
+        "document",
+        "planner",
+        "rounds",
+        "run-index"
+      ],
+      "steps": [
+        "核输入指纹",
+        "独立求值",
+        "核结果指纹",
+        "发布"
+      ],
+      "success": "新实例得到相同结果摘要",
+      "failure": "输入篡改、结果篡改均拒绝登记",
+      "verification": "python3 -m examples.desk_walk replay"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "policy_rules",
+      "state_machine",
+      "resource_lifecycle",
+      "capacity",
+      "lineage",
+      "snapshot_consistency",
+      "batch_transaction",
+      "delete_removal",
+      "export_freeze",
+      "recovery_rollback",
+      "error_propagation",
+      "versioning_audit"
+    ]
+  }
+}
