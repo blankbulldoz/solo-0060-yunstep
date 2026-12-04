@@ -25,6 +25,17 @@ python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 
 `desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
 
+## 独立验证
+
+随仓库交付的 `verification/` 是不引用引擎内部模块的独立验证：自带参考求值器（预言机）和手工推导的小输入预期，通过真实 HTTP 公开入口逐行核对结果、独立复算指纹、校验见证的轮次/层级屏障，并对保持与改变语义的变换分别断言“该不变的一行不变、该变的行恰好变化”。失败明确区分为错误行、错误见证、没有封闭模型和输入拒绝，并内置故障注入自检证明每条检查能抓住对应反例。
+
+```bash
+python3 -I verify.py all      # 主检查 + 故障注入自检，退出码 0 即通过
+python3 -I verify.py checks   # 仅主检查
+```
+
+设计细节与反例清单见 [verification/README.md](verification/README.md)。
+
 ## HTTP 入口
 
 以下动作使用 `POST /api/yunstep/<动作>` 和 `Content-Type: application/json`，`document` 是完整输入文档。错误以 `error`、`message`、`location` 返回。
