@@ -8,8 +8,22 @@ export function renderWitness(result, container, heading) {
     const title = document.createElement('strong');
     title.textContent = `${node.relation} ${JSON.stringify(node.row)}`;
     const event = document.createElement('small');
-    event.textContent = node.kind === 'fact' ? '原始事实' : `第 ${node.stratum} 层 · 第 ${node.round} 轮 · ${node.rule}`;
-    card.append(title, event);
+    if (node.kind === 'measure') {
+      event.textContent = `第 ${node.stratum} 层 · 计数 ${node.measure} · 独立源 ${node.count} 个`;
+      card.append(title, event);
+      const sources = document.createElement('small');
+      sources.className = node.truncated_nodes ? 'absent' : '';
+      sources.textContent = `去重源 ${JSON.stringify(node.distinct_sources)}（图节点省略时计数与源清单仍完整）`;
+      card.append(sources);
+      for (const ref of node.scope ?? []) {
+        const line = document.createElement('small');
+        line.textContent = `分组范围 · ${ref.relation} ${JSON.stringify(ref.row)}`;
+        card.append(line);
+      }
+    } else {
+      event.textContent = node.kind === 'fact' ? '原始事实' : `第 ${node.stratum} 层 · 第 ${node.round} 轮 · ${node.rule}`;
+      card.append(title, event);
+    }
     for (const support of node.supports ?? []) {
       const link = document.createElement(support.node === null ? 'small' : 'a');
       link.textContent = `${support.node === null ? '省略' : '依赖'} ${support.relation} ${JSON.stringify(support.row)}`;

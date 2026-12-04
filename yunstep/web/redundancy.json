@@ -1,0 +1,47 @@
+{
+  "relations": [
+    {"name": "receiver", "role": "input", "columns": [{"name": "site", "type": "text"}]},
+    {"name": "ability", "role": "input", "columns": [{"name": "capability", "type": "text"}]},
+    {"name": "origin", "role": "input", "columns": [{"name": "source", "type": "text"}, {"name": "skill", "type": "text"}]},
+    {"name": "link", "role": "input", "columns": [{"name": "from_site", "type": "text"}, {"name": "to_site", "type": "text"}]},
+    {"name": "dark", "role": "input", "columns": [{"name": "site", "type": "text"}]},
+    {"name": "live", "role": "derived", "columns": [{"name": "site", "type": "text"}]},
+    {"name": "contribution", "role": "derived", "columns": [{"name": "contributor", "type": "text"}, {"name": "skill", "type": "text"}, {"name": "site", "type": "text"}]},
+    {"name": "source_count", "role": "derived", "columns": [{"name": "capability", "type": "text"}, {"name": "site", "type": "text"}, {"name": "count", "type": "int"}]},
+    {"name": "redundant", "role": "derived", "columns": [{"name": "site", "type": "text"}, {"name": "capability", "type": "text"}]}
+  ],
+  "facts": {
+    "receiver": [["hub"], ["relay"], ["spur"], ["ridge"], ["gorge"], ["valley"], ["cold"]],
+    "ability": [["sync"], ["timing"]],
+    "origin": [["alpha", "sync"], ["alpha", "timing"], ["bravo", "sync"]],
+    "link": [
+      ["alpha", "hub"], ["alpha", "relay"],
+      ["hub", "ridge"], ["relay", "ridge"],
+      ["relay", "spur"], ["bravo", "hub"],
+      ["hub", "gorge"], ["gorge", "valley"]
+    ],
+    "dark": [["gorge"]]
+  },
+  "rules": [
+    {"id": "live_site", "head": {"relation": "live", "terms": ["?s"]},
+     "body": [{"relation": "receiver", "terms": ["?s"]}, {"relation": "dark", "terms": ["?s"], "not": true}]},
+    {"id": "seed_contribution", "head": {"relation": "contribution", "terms": ["?src", "?cap", "?s"]},
+     "body": [{"relation": "origin", "terms": ["?src", "?cap"]}, {"relation": "live", "terms": ["?s"]},
+              {"relation": "link", "terms": ["?src", "?s"]}]},
+    {"id": "pass_contribution", "head": {"relation": "contribution", "terms": ["?src", "?cap", "?to"]},
+     "body": [{"relation": "contribution", "terms": ["?src", "?cap", "?from"]},
+              {"relation": "link", "terms": ["?from", "?to"]}, {"relation": "live", "terms": ["?to"]}]},
+    {"id": "mark_redundant", "head": {"relation": "redundant", "terms": ["?s", "?cap"]},
+     "body": [{"relation": "source_count", "terms": ["?cap", "?s", "?n"]}],
+     "guards": [{"left": "?n", "operator": "ge", "right": 2}]}
+  ],
+  "measures": [
+    {"name": "distinct_sources",
+     "target": "source_count",
+     "source": {"relation": "contribution", "terms": ["?src", "?cap", "?s"]},
+     "scope": [{"relation": "receiver", "terms": ["?s"]}, {"relation": "ability", "terms": ["?cap"]}],
+     "distinct": "?src",
+     "group": ["?cap", "?s"],
+     "count_label": "count"}
+  ]
+}

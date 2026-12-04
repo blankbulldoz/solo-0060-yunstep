@@ -109,8 +109,16 @@ async function preset() {
   await execute();
 }
 
+async function redundancyPreset() {
+  const response = await fetch('/yunstep/redundancy.json');
+  if (!response.ok) throw new Error('无法读取冗余计数示例');
+  writeDocument(await response.json());
+  await execute();
+}
+
 const bind = (id, action) => element(id).addEventListener('click', () => task(action));
 bind('sample', preset);
+bind('redundancySample', redundancyPreset);
 bind('execute', execute);
 bind('plan', async () => {
   renderPlan(await api('plan', {document: readEditor('document')}));

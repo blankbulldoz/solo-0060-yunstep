@@ -10,20 +10,22 @@
 python3 -m yunstep
 ```
 
-在浏览器打开 `http://127.0.0.1:8360`。可以用 `--port` 指定另一端口。首页自动载入合成遥测样例。中间的 `emits` 关系显示能力传播结果，选择 `ridge` 的 `sync` 行可查看递归见证，切换到 `silent` 可看到负条件的影响。在左栏应用默认的 `offline(relay)` 变更后，选择原运行作基准，再对照当前关系。导出当前凭证并将其交给另一台本机实例，可独立核对输入和结果。
+在浏览器打开 `http://127.0.0.1:8360`。可以用 `--port` 指定另一端口。首页自动载入合成遥测样例。中间的 `emits` 关系显示能力传播结果，选择 `ridge` 的 `sync` 行可查看递归见证，切换到 `silent` 可看到负条件的影响。在左栏应用默认的 `offline(relay)` 变更后，选择原运行作基准，再对照当前关系。点击「冗余计数示例」载入 `yunstep/web/redundancy.json`：`source_count` 按站点和能力统计独立源数，同一源经两条路径到达只计一次，无贡献的站点×能力组保留零值，`redundant` 由 `guards` 门槛推出；对该关系的任一结果行查看见证，可核对计了哪些源，节点额度截断后计数与源清单仍准确。导出当前凭证并将其交给另一台本机实例，可独立核对输入和结果。
 
 ## 输入与验证
 
-`yunstep/web/propagation.json` 是完整输入，可直接通过界面导入。输入有 `relations`、`facts` 和 `rules`；规则体形如 `{"relation":"offline","terms":["?s"],"not":true}`。变量全局统一类型的范围是单条规则。负体可写在正体之前，执行仍先完成正匹配再检查缺席。`text`、`int` 和 `bool` 严格区分，正递归可收敛，包含负依赖的环会在编译阶段拒绝。详见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+`yunstep/web/propagation.json` 是完整输入，可直接通过界面导入。输入有 `relations`、`facts` 和 `rules`；规则体形如 `{"relation":"offline","terms":["?s"],"not":true}`。变量全局统一类型的范围是单条规则。负体可写在正体之前，执行仍先完成正匹配再检查缺席。`text`、`int` 和 `bool` 严格区分，正递归可收敛，包含负依赖的环会在编译阶段拒绝。可选 `measures` 段声明去重计数派生（字段 `source`、`scope`、`distinct`、`group`、`count_label`），计数边为严格边，反向喂养贡献关系的环以 `count_cycle` 拒绝并定位参与规则；规则可用 `guards`（算子 `eq`、`ne`、`lt`、`le`、`gt`、`ge`）表达门槛。详见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
 
 ```bash
 python3 -m compileall -q yunstep examples
 python3 -m examples.desk_walk all
 python3 -m examples.labs chain --width 24 > /tmp/yunstep-chain.json
 python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
+python3 -m examples.labs redundancy > /tmp/yunstep-redundancy.json
+python3 -m examples.labs sparse > /tmp/yunstep-sparse.json
 ```
 
-`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
+`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 14 个公开流程，包含负依赖周期、计数依赖周期（直接与间接）、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同，`sparse` 构造大量空组与少量重复路径贡献以验证单遍聚合。独立测试套件延后。
 
 ## HTTP 入口
 

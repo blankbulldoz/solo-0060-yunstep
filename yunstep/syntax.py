@@ -1,5 +1,7 @@
-from .contracts import Atom, Rule, Variable
+from .contracts import Atom, Guard, Rule, Variable
 from .validation import cell, identifier, invalid, sequence, shape
+
+OPERATORS = ('eq', 'ne', 'lt', 'le', 'gt', 'ge')
 
 
 def parse_term(value, path):
@@ -21,16 +23,28 @@ def parse_atom(value, path, head=False):
                       enumerate(sequence(value['terms'], path + '.terms', 1, 6))), negative)
 
 
+def parse_guard(value, path):
+    shape(value, ('left', 'operator', 'right'), path)
+    operator = value['operator']
+    if operator not in OPERATORS:
+        invalid(path + '.operator', '比较算子须为 eq、ne、lt、le、gt 或 ge')
+    return Guard(parse_term(value['left'], path + '.left'), operator,
+                 parse_term(value['right'], path + '.right'))
+
+
 def rules(items):
     result = {}
     for i, value in enumerate(sequence(items, 'rules', maximum=96)):
         path = f'rules[{i}]'
-        shape(value, ('id', 'head', 'body'), path)
+        shape(value, ('id', 'head', 'body'), path, ('guards',))
         name = identifier(value['id'], path + '.id')
         if name in result:
             invalid(path, '规则标识须唯一')
         head = parse_atom(value['head'], path + '.head', head=True)
         body = tuple(parse_atom(atom, f'{path}.body[{j}]') for j, atom in
                      enumerate(sequence(value['body'], path + '.body', 1, 8)))
-        result[name] = Rule(name, head, body)
+        guard_items = value.get('guards', ())
+        guards = tuple(parse_guard(item, f'{path}.guards[{j}]') for j, item in
+                       enumerate(sequence(guard_items, path + '.guards', 0, 8))) if guard_items else ()
+        result[name] = Rule(name, head, body, guards)
     return tuple(result[name] for name in sorted(result))

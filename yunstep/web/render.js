@@ -17,21 +17,26 @@ export function renderPlan(plan) {
     return chip;
   }));
   element('edges').replaceChildren(...plan.dependencies.map(edge => textNode('li',
-    `${edge.from} ${edge.negative ? '−' : '+'}→ ${edge.to}`, edge.negative ? 'negative' : '')));
+    `${edge.from} ${edge.measure ? '#' : edge.negative ? '−' : '+'}→ ${edge.to}`,
+    edge.negative ? 'negative' : '')));
 }
 
 export function renderRun(run) {
   element('workCount').textContent = run.work.toLocaleString('zh-CN');
   element('digest').textContent = run.result_hash;
   element('digest').title = run.result_hash;
-  const high = Math.max(1, ...run.rounds.map(round => round.work));
-  element('roundLabel').textContent = `${run.rounds.length} 轮 · 每层最后一轮无新增`;
-  element('rounds').replaceChildren(...run.rounds.map(round => {
+  const rounds = run.rounds;
+  const high = Math.max(1, ...rounds.map(round => round.work));
+  element('roundLabel').textContent = `${rounds.length} 步 · 每层最后一轮无新增，计数在规则闭合后单遍聚合`;
+  element('rounds').replaceChildren(...rounds.map(round => {
     const total = Object.values(round.added).reduce((sum, count) => sum + count, 0);
     const item = textNode('div', '', `round${total === 0 ? ' end' : ''}`);
     item.style.setProperty('--fill', `${Math.round(100 * round.work / high)}%`);
+    const label = round.kind === 'measure'
+      ? `${round.stratum}/#${round.measure} · 扫描 ${round.scanned} · 分组 ${round.groups}`
+      : `${round.stratum}/${round.round}`;
     item.title = `候选检查 ${round.work} 次 ${JSON.stringify(round.added)}`;
-    item.append(textNode('b', `${round.stratum}/${round.round}`), textNode('small', `+${total} 行`));
+    item.append(textNode('b', label), textNode('small', `+${total} 行`));
     return item;
   }));
 }

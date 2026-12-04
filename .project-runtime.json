@@ -49,6 +49,22 @@
     {
       "workflow_id": "replay",
       "command": "python3 -m examples.desk_walk replay"
+    },
+    {
+      "workflow_id": "measure_count",
+      "command": "python3 -m examples.desk_walk measure_count"
+    },
+    {
+      "workflow_id": "measure_cycle",
+      "command": "python3 -m examples.desk_walk measure_cycle"
+    },
+    {
+      "workflow_id": "measure_flip",
+      "command": "python3 -m examples.desk_walk measure_flip"
+    },
+    {
+      "workflow_id": "measure_sparse",
+      "command": "python3 -m examples.desk_walk measure_sparse"
     }
   ]
 }
