@@ -1,3 +1,4 @@
+from .branches import BRANCH_FORMAT, DEFAULT_PACK_QUOTA, build_handover, demo_spec
 from .budget import DEFAULT_LIMIT
 from .differences import compare
 from .errors import Problem
@@ -21,6 +22,11 @@ class Api:
             'compare': (self._compare, ('left', 'right', 'relation'), ('maximum',)),
             'receipt': (self._receipt, ('run',), ()),
             'replay': (self._replay, ('receipt',), ('limit',)),
+            'handover': (self._handover, (), ('document', 'branches', 'quota', 'demo')),
+            'handover-replay': (self._handover_replay, ('pack',), ('quota',)),
+            # 语义别名，便于按“分支凭证”称呼调用同一构造/复算入口。
+            'branch-pack': (self._handover, (), ('document', 'branches', 'quota', 'demo')),
+            'branch-replay': (self._handover_replay, ('pack',), ('quota',)),
         }
 
     def invoke(self, action, data):
@@ -31,7 +37,7 @@ class Api:
         return handler(shape(data, required, 'request', optional))
 
     def _run(self, value):
-        return self.desk.runs.get(identifier_or_run(value))
+        return self.desk.get_run(identifier_or_run(value))
 
     def _plan(self, data):
         return self.desk.plan(data['document'])
@@ -60,7 +66,25 @@ class Api:
         return issue(run.model, run.input_hash, run.result_hash)
 
     def _replay(self, data):
-        return self.desk.recover(data['receipt'], data.get('limit', DEFAULT_LIMIT))
+        receipt = data['receipt']
+        # 旧入口兼容新凭证：v2 分支交接包走整批原子复算，v1 仍走单次复算。
+        if isinstance(receipt, dict) and receipt.get('format') == BRANCH_FORMAT:
+            return self.desk.recover_handover(receipt, data.get('limit'))
+        return self.desk.recover(receipt, data.get('limit', DEFAULT_LIMIT))
+
+    def _handover(self, data):
+        if data.get('demo'):
+            spec = demo_spec()
+            return build_handover(spec['document'], spec['branches'], spec['quota'])
+        document = data.get('document')
+        if document is None:
+            raise Problem('invalid_input', '构造交接包需要 document 与 branches，或使用 {"demo": true}',
+                          'request', 422)
+        return build_handover(document, data.get('branches'),
+                              data.get('quota', DEFAULT_PACK_QUOTA))
+
+    def _handover_replay(self, data):
+        return self.desk.recover_handover(data['pack'], data.get('quota'))
 
 
 def identifier_or_run(value):

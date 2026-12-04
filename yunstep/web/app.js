@@ -1,18 +1,25 @@
 import { element, options, renderComparison, renderPlan, renderRows, renderRun } from './render.js';
 import { renderWitness } from './witness.js';
+import { renderBranchPack, renderBranchReport, renderBranchFailure } from './branch.js';
 
 const state = { runs: new Map(), run: null, offset: 0, next: null, busy: false };
 const size = 18;
+const RUN_CACHE_CAP = 64;
 const emptyProof = '点选结果元组，查看成立依据。';
 const limit = () => element('limit').valueAsNumber;
 const writeDocument = value => { element('document').value = JSON.stringify(value, null, 2); };
+let branchPack = null;
 
 async function api(action, data) {
   const response = await fetch(`/api/yunstep/${action}`, {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data),
   });
   const value = await response.json();
-  if (!response.ok) throw new Error(value.location ? `${value.message}（${value.location}）` : value.message);
+  if (!response.ok) {
+    const error = new Error(value.location ? `${value.message}（${value.location}）` : value.message);
+    error.payload = value;
+    throw error;
+  }
   return value;
 }
 
@@ -47,11 +54,14 @@ async function task(action) {
 function selectRun(run, compareWith) {
   if (!state.runs.has(run.run)) {
     state.runs.set(run.run, run);
-    if (state.runs.size > 8) state.runs.delete(state.runs.keys().next().value);
+    if (state.runs.size > RUN_CACHE_CAP) state.runs.delete(state.runs.keys().next().value);
   }
   state.run = run.run;
   const previous = element('relation').value;
-  const entries = Array.from(state.runs.values()).reverse().map(item => [item.run, item.result_hash.slice(0, 8) + ' / ' + item.run.slice(0, 5)]);
+  const labelOf = item => item.node_id
+    ? `${item.node_id} · ${item.result_hash.slice(0, 6)} · ${item.run.slice(0, 5)}`
+    : `${item.result_hash.slice(0, 8)} / ${item.run.slice(0, 5)}`;
+  const entries = Array.from(state.runs.values()).reverse().map(item => [item.run, labelOf(item)]);
   options(element('activeRun'), entries, run.run);
   options(element('leftRun'), entries, compareWith || entries[1]?.[0] || run.run);
   const preferred = run.relations.find(item => item.name === previous)
@@ -174,9 +184,75 @@ fileInput('inputFile', async value => {
   writeDocument(value);
   await execute();
 });
+
+function holdBranchPack(pack) {
+  branchPack = pack;
+  element('branchDownload').disabled = false;
+  element('branchReplay').disabled = false;
+  element('branchQuota').textContent =
+    `包内总候选额度 ${Number(pack.quota).toLocaleString('zh-CN')} · ${pack.steps.length} 个步骤 · ${(pack.branches || []).length} 条分支`;
+  renderBranchPack(pack);
+}
+
+async function publishBranchReport(report, autoNode = 'a2') {
+  for (const node of report.tree) state.runs.set(node.run, node);
+  renderBranchReport(report, node => task(() =>
+    display(node, `分支步骤 ${node.id}（${node.branch || '基础'}）· 父 ${node.parent || '—'} 已载入结果区`)));
+  const target = report.tree.find(node => node.id === autoNode)
+    || report.tree[report.tree.length - 1];
+  await display(target, `整批 ${report.steps_total} 步已一起发布 · 正在查看 ${target.id}`);
+}
+
 fileInput('replayFile', async receipt => {
+  if (receipt && receipt.format === 'yunstep-branch-pack:v2') {
+    holdBranchPack(receipt);
+    const report = await api('handover-replay', {pack: receipt});
+    await publishBranchReport(report);
+    message('v2 交接包复算完成 · 全部步骤已一起可见');
+    return;
+  }
   const run = await api('replay', {receipt, limit: limit()});
   writeDocument(receipt.document);
-  await display(run, '复算完成 · 输入与结果指纹一致');
+  await display(run, 'v1 凭证复算完成 · 输入与结果指纹一致');
 });
+
+fileInput('branchFile', async pack => {
+  if (!pack || pack.format !== 'yunstep-branch-pack:v2') {
+    throw new Error('这不是 yunstep-branch-pack:v2 交接包；v1 凭证请使用“导入 v1 并单次复算”');
+  }
+  holdBranchPack(pack);
+  message('已导入 v2 交接包 · 点击“校验并整批复算”');
+});
+
+bind('branchDemo', async () => {
+  const pack = await api('handover', {demo: true});
+  holdBranchPack(pack);
+  message('已载入内置相邻分支演示包 · 可下载文件或直接整批复算');
+});
+
+bind('branchDownload', () => {
+  if (!branchPack) throw new Error('请先载入或导入交接包');
+  const blob = new Blob([JSON.stringify(branchPack, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `yunstep-branch-pack-${branchPack.base.result_hash.slice(0, 12)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  message('v2 分支交接文件已下载');
+});
+
+bind('branchReplay', async () => {
+  if (!branchPack) throw new Error('请先载入或导入交接包');
+  renderBranchPack(branchPack);
+  try {
+    const report = await api('handover-replay', {pack: branchPack});
+    await publishBranchReport(report);
+    message(`交接批次通过 · 候选 ${report.work}/${report.quota} · 失败步骤无 · 整批已发布`);
+  } catch (error) {
+    renderBranchFailure(error.payload || {error: 'handover_rejected', message: error.message});
+    message('交接批次被拒绝 · 未发布这一批', true);
+  }
+});
+
 task(preset);

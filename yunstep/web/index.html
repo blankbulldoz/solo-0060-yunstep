@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>蕴阶 · 关系推导工作台</title>
   <link rel="stylesheet" href="/yunstep/style.css">
+  <link rel="stylesheet" href="/yunstep/branch.css">
   <script type="module" src="/yunstep/app.js"></script>
 </head>
 <body>
@@ -48,8 +49,20 @@
     </section>
     <div class="bottom-grid">
       <section class="panel"><header><h2>运行对照</h2></header><div class="footer-controls"><label for="leftRun">基准</label><select id="leftRun"></select><button id="compare">对照当前关系</button></div><div id="comparison" class="comparison" aria-live="polite"></div></section>
-      <section class="panel"><header><h2>复算凭证</h2></header><div class="footer-controls"><button id="receipt">导出当前凭证</button><label class="file">导入并复算<input id="replayFile" type="file" accept=".json,application/json"></label></div></section>
+      <section class="panel"><header><h2>复算凭证 v1 · 单运行</h2></header><div class="footer-controls"><button id="receipt">导出当前 v1 凭证</button><label class="file">导入 v1 并单次复算<input id="replayFile" type="file" accept=".json,application/json"></label></div></section>
     </div>
+    <section class="panel handover">
+      <header><h2>分支修订交接 <span class="tag-v2">yunstep-branch-pack:v2</span></h2><span class="minor" id="branchHead">一份基础运行 · 两条相邻分支 · 实际事实变更 · 总候选额度整批复算</span></header>
+      <div class="branch-controls">
+        <button id="branchDemo">载入相邻分支演示包</button>
+        <button id="branchDownload" disabled>下载 v2 交接文件</button>
+        <label class="file">导入交接包 JSON<input id="branchFile" type="file" accept=".json,application/json"></label>
+        <button id="branchReplay" class="primary" disabled>校验并整批复算</button>
+        <span class="branch-quota" id="branchQuota"></span>
+      </div>
+      <div id="branchStatus" class="branch-status" role="status" aria-live="polite">可载入内置的两条相邻分支演示包（甲侧失去递归根后恢复，乙侧经不同事实变化回到同一份终态），或导入外地同事发来的 v2 交接文件。</div>
+      <div id="branchTree" class="branch-tree"></div>
+    </section>
   </main>
 </body>
 </html>

@@ -17,8 +17,10 @@ class Model:
     limit: int
 
 
-def evaluate(plan, limit=DEFAULT_LIMIT):
-    meter = Meter(validate_limit(limit))
+def evaluate(plan, limit=DEFAULT_LIMIT, meter=None):
+    if meter is None:
+        meter = Meter(validate_limit(limit))
+    start_work = meter.work
     rows = {name: set(plan.program.facts.get(name, ())) for name in plan.program.relations}
     ordered = {name: sorted(values) for name, values in rows.items()}
     witnesses = {name: {} for name in rows}
@@ -53,4 +55,4 @@ def evaluate(plan, limit=DEFAULT_LIMIT):
         else:
             raise Problem('round_limit', '达到单层轮次上限，计算未收敛', str(stage.index))
     return Model(plan, {name: frozenset(values) for name, values in rows.items()},
-                 witnesses, tuple(journal), meter.work, limit)
+                 witnesses, tuple(journal), meter.work - start_work, meter.limit)

@@ -110,10 +110,11 @@
     {
       "id": "exchange",
       "name": "复算交换",
-      "responsibility": "输入与结果摘要、凭证和重算核验",
-      "consumers": "跨实例复算和对照",
+      "responsibility": "输入与结果摘要、v1 凭证和重算核验、v2 分支交接包的构造与整批复算",
+      "consumers": "跨实例复算、分支对照和交接树",
       "paths": [
         "yunstep/receipts.py",
+        "yunstep/branches.py",
         "yunstep/fingerprints.py"
       ]
     },
@@ -328,6 +329,29 @@
       "success": "新实例得到相同结果摘要",
       "failure": "输入篡改、结果篡改均拒绝登记",
       "verification": "python3 -m examples.desk_walk replay"
+    },
+    {
+      "id": "branch-handover",
+      "name": "分支修订交接复算",
+      "entry": "POST /api/yunstep/handover-replay",
+      "module_ids": [
+        "http",
+        "exchange",
+        "revisions",
+        "run-index",
+        "planner",
+        "rounds"
+      ],
+      "steps": [
+        "构造含基础 v1 凭证与两条父子分支的 v2 交接包",
+        "共享总候选额度并只核共同前缀",
+        "逐步骤核对父指纹、批内冲突与双指纹",
+        "全部通过后整批登记并返回父子树与同内容分组",
+        "失败时给出失败步骤且零发布"
+      ],
+      "success": "两条相邻分支复算通过，失根恢复与殊途同归均可按步定位",
+      "failure": "挂错父运行、批内冲突、额度耗尽或指纹篡改均定位到步骤并拒绝整批",
+      "verification": "python3 -m examples.branches all"
     }
   ],
   "complexity": {

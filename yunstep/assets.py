@@ -4,9 +4,11 @@ WEB = Path(__file__).with_name('web')
 ASSETS = {
     '/': ('index.html', 'text/html'),
     '/yunstep/style.css': ('style.css', 'text/css'),
+    '/yunstep/branch.css': ('branch.css', 'text/css'),
     '/yunstep/app.js': ('app.js', 'text/javascript'),
     '/yunstep/render.js': ('render.js', 'text/javascript'),
     '/yunstep/witness.js': ('witness.js', 'text/javascript'),
+    '/yunstep/branch.js': ('branch.js', 'text/javascript'),
     '/yunstep/propagation.json': ('propagation.json', 'application/json'),
 }
 
