@@ -1,0 +1,6457 @@
+{
+  "tool": "examples.access_lab",
+  "widths": [
+    24
+  ],
+  "layouts": [
+    "propagation",
+    "chain",
+    "fan",
+    "star",
+    "bush",
+    "diamond"
+  ],
+  "note": "work 为各策略自己计费口径下的 Meter 累计；fixed 即 yunstep.fixpoint.evaluate 现行数字。",
+  "records": [
+    {
+      "layout": "propagation",
+      "width_arg": 24,
+      "path_edges": 9,
+      "station_rows": 8,
+      "production": {
+        "work": 605,
+        "rounds": 7,
+        "result_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 19,
+            "added": {
+              "awake": 7
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 40,
+            "added": {
+              "emits": 3
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 115,
+            "added": {
+              "audible": 2,
+              "emits": 4
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 187,
+            "added": {
+              "audible": 2,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 212,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 16,
+            "added": {
+              "silent": 4
+            }
+          },
+          {
+            "stratum": 2,
+            "round": 2,
+            "work": 16,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 4,
+          "awake": 7,
+          "emits": 8,
+          "offline": 1,
+          "path": 9,
+          "silent": 4,
+          "source": 3,
+          "station": 8
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 288,
+          "work_rows_only_billing": 227,
+          "counts": {
+            "scan_row": 107,
+            "probe": 61,
+            "index_row": 64,
+            "neg": 56
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 40,
+              "neg": 40
+            },
+            "seed_signal": {
+              "scan_row": 15,
+              "probe": 15,
+              "index_row": 12
+            },
+            "hear_any": {
+              "scan_row": 18
+            },
+            "pass_signal": {
+              "scan_row": 18,
+              "probe": 46,
+              "index_row": 52
+            },
+            "silent_station": {
+              "scan_row": 16,
+              "neg": 16
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 359,
+          "index_build_calls": 7,
+          "row_insertions_total": 23,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 22,
+              "added": {
+                "awake": 7
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 25,
+              "added": {
+                "emits": 3
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 51,
+              "added": {
+                "audible": 2,
+                "emits": 4
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 75,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 83,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 16,
+              "added": {
+                "silent": 4
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 16,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7"
+        },
+        "adaptive": {
+          "work": 268,
+          "work_rows_only_billing": 217,
+          "counts": {
+            "scan_row": 103,
+            "probe": 51,
+            "index_row": 58,
+            "neg": 56
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 40,
+              "neg": 40
+            },
+            "seed_signal": {
+              "scan_row": 12,
+              "probe": 12,
+              "index_row": 12
+            },
+            "hear_any": {
+              "scan_row": 18
+            },
+            "pass_signal": {
+              "scan_row": 17,
+              "probe": 39,
+              "index_row": 46
+            },
+            "silent_station": {
+              "scan_row": 16,
+              "neg": 16
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "emits.station",
+            "path.origin",
+            "path.target"
+          ],
+          "index_build_entries_total": 359,
+          "index_build_calls": 7,
+          "row_insertions_total": 23,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 16,
+              "added": {
+                "awake": 7
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 25,
+              "added": {
+                "emits": 3
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 51,
+              "added": {
+                "audible": 2,
+                "emits": 4
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 71,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 73,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 16,
+              "added": {
+                "silent": 4
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 16,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7"
+        },
+        "reordered": {
+          "work": 342,
+          "work_rows_only_billing": 254,
+          "counts": {
+            "scan_row": 130,
+            "probe": 88,
+            "index_row": 68,
+            "neg": 56
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 40,
+              "neg": 40
+            },
+            "pass_signal": {
+              "scan_row": 28,
+              "probe": 60,
+              "index_row": 56
+            },
+            "seed_signal": {
+              "scan_row": 28,
+              "probe": 28,
+              "index_row": 12
+            },
+            "hear_any": {
+              "scan_row": 18
+            },
+            "silent_station": {
+              "scan_row": 16,
+              "neg": 16
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 359,
+          "index_build_calls": 7,
+          "row_insertions_total": 23,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 16,
+              "added": {
+                "awake": 7
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 63,
+              "added": {
+                "emits": 3
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 71,
+              "added": {
+                "audible": 2,
+                "emits": 4
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 79,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 81,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 16,
+              "added": {
+                "silent": 4
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 16,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 1,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "ridge",
+                "sync"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "relay",
+                    "sync"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "relay",
+                    "ridge"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "ridge"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "ridge"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "relay",
+                    "ridge"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "relay",
+                    "sync"
+                  ]
+                ]
+              ],
+              "base_round": 4,
+              "candidate_round": 4
+            }
+          ]
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 8,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "sync"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "sync"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "sync"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "ridge",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "ridge",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "ridge"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "ridge"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "ridge",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "relay",
+                "sync"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "sync"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "relay"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "relay"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "relay"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "relay"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "sync"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout": "chain",
+      "width_arg": 24,
+      "path_edges": 24,
+      "station_rows": 25,
+      "production": {
+        "work": 19953,
+        "rounds": 29,
+        "result_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 51,
+            "added": {
+              "awake": 25
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 76,
+            "added": {
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 127,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 178,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 229,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 6,
+            "work": 280,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 7,
+            "work": 331,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 8,
+            "work": 382,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 9,
+            "work": 433,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 10,
+            "work": 484,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 11,
+            "work": 535,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 12,
+            "work": 586,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 13,
+            "work": 637,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 14,
+            "work": 688,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 15,
+            "work": 739,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 16,
+            "work": 790,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 17,
+            "work": 841,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 18,
+            "work": 892,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 19,
+            "work": 943,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 20,
+            "work": 994,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 21,
+            "work": 1045,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 22,
+            "work": 1096,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 23,
+            "work": 1147,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 24,
+            "work": 1198,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 25,
+            "work": 1249,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 26,
+            "work": 1300,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 27,
+            "work": 1326,
+            "added": {
+              "audible": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 28,
+            "work": 1326,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 50,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 25,
+          "awake": 25,
+          "emits": 25,
+          "offline": 0,
+          "path": 24,
+          "silent": 0,
+          "source": 1,
+          "station": 25
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 3627,
+          "work_rows_only_billing": 2901,
+          "counts": {
+            "scan_row": 1453,
+            "probe": 726,
+            "index_row": 723,
+            "neg": 725
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 700,
+              "neg": 700
+            },
+            "seed_signal": {
+              "scan_row": 28,
+              "probe": 28,
+              "index_row": 27
+            },
+            "hear_any": {
+              "scan_row": 350
+            },
+            "pass_signal": {
+              "scan_row": 350,
+              "probe": 698,
+              "index_row": 696
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 3975,
+          "index_build_calls": 29,
+          "row_insertions_total": 75,
+          "rounds": 29,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 59,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 65,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 71,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 77,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 83,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 89,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 95,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 101,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 107,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 113,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 119,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 125,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 131,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 137,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 143,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 149,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 155,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 161,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 167,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 173,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 179,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 185,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 191,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 197,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 27,
+              "work": 200,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 28,
+              "work": 200,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb"
+        },
+        "adaptive": {
+          "work": 3621,
+          "work_rows_only_billing": 2898,
+          "counts": {
+            "scan_row": 1450,
+            "probe": 723,
+            "index_row": 723,
+            "neg": 725
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 700,
+              "neg": 700
+            },
+            "seed_signal": {
+              "scan_row": 27,
+              "probe": 27,
+              "index_row": 27
+            },
+            "hear_any": {
+              "scan_row": 350
+            },
+            "pass_signal": {
+              "scan_row": 348,
+              "probe": 696,
+              "index_row": 696
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "emits.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 3975,
+          "index_build_calls": 29,
+          "row_insertions_total": 75,
+          "rounds": 29,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 59,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 65,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 71,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 77,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 83,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 89,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 95,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 101,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 107,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 113,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 119,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 125,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 131,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 137,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 143,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 149,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 155,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 161,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 167,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 173,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 179,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 185,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 191,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 197,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 27,
+              "work": 198,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 28,
+              "work": 198,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 27,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 27,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 28,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 28,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb"
+        },
+        "reordered": {
+          "work": 6171,
+          "work_rows_only_billing": 4173,
+          "counts": {
+            "scan_row": 2425,
+            "probe": 1998,
+            "index_row": 1023,
+            "neg": 725
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 700,
+              "neg": 700
+            },
+            "pass_signal": {
+              "scan_row": 675,
+              "probe": 1323,
+              "index_row": 996
+            },
+            "seed_signal": {
+              "scan_row": 675,
+              "probe": 675,
+              "index_row": 27
+            },
+            "hear_any": {
+              "scan_row": 350
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 3975,
+          "index_build_calls": 29,
+          "row_insertions_total": 75,
+          "rounds": 29,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 199,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 201,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 203,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 205,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 207,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 209,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 211,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 213,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 215,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 217,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 219,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 221,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 223,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 225,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 227,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 229,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 231,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 233,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 235,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 237,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 239,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 241,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 243,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 245,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 247,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 27,
+              "work": 248,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 28,
+              "work": 248,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 25,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "n000",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "n000"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "n000"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "n000"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "n000"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "n001",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "n000",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "n000",
+                    "n001"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "n001"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "n001"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "n000",
+                    "n001"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "n000",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 4,
+              "candidate_round": 4
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "n002",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "n001",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "n001",
+                    "n002"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "n002"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "n002"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "n001",
+                    "n002"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "n001",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 5,
+              "candidate_round": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout": "fan",
+      "width_arg": 24,
+      "path_edges": 24,
+      "station_rows": 26,
+      "production": {
+        "work": 681,
+        "rounds": 7,
+        "result_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 53,
+            "added": {
+              "awake": 26
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 79,
+            "added": {
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 131,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 157,
+            "added": {
+              "audible": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 157,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 52,
+            "added": {
+              "silent": 24
+            }
+          },
+          {
+            "stratum": 2,
+            "round": 2,
+            "work": 52,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 2,
+          "awake": 26,
+          "emits": 2,
+          "offline": 0,
+          "path": 24,
+          "silent": 24,
+          "source": 1,
+          "station": 26
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 402,
+          "work_rows_only_billing": 389,
+          "counts": {
+            "scan_row": 197,
+            "probe": 13,
+            "index_row": 10,
+            "neg": 182
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 130,
+              "neg": 130
+            },
+            "seed_signal": {
+              "scan_row": 5,
+              "probe": 5,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 5
+            },
+            "pass_signal": {
+              "scan_row": 5,
+              "probe": 8,
+              "index_row": 6
+            },
+            "silent_station": {
+              "scan_row": 52,
+              "neg": 52
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 737,
+          "index_build_calls": 7,
+          "row_insertions_total": 54,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 54,
+              "added": {
+                "awake": 26
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 55,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 61,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 64,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 64,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "silent": 24
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 52,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906"
+        },
+        "adaptive": {
+          "work": 400,
+          "work_rows_only_billing": 388,
+          "counts": {
+            "scan_row": 196,
+            "probe": 12,
+            "index_row": 10,
+            "neg": 182
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 130,
+              "neg": 130
+            },
+            "seed_signal": {
+              "scan_row": 4,
+              "probe": 4,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 5
+            },
+            "pass_signal": {
+              "scan_row": 5,
+              "probe": 8,
+              "index_row": 6
+            },
+            "silent_station": {
+              "scan_row": 52,
+              "neg": 52
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 737,
+          "index_build_calls": 7,
+          "row_insertions_total": 54,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "awake": 26
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 55,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 61,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 64,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 64,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "silent": 24
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 52,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906"
+        },
+        "reordered": {
+          "work": 984,
+          "work_rows_only_billing": 680,
+          "counts": {
+            "scan_row": 395,
+            "probe": 304,
+            "index_row": 103,
+            "neg": 182
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 130,
+              "neg": 130
+            },
+            "pass_signal": {
+              "scan_row": 104,
+              "probe": 200,
+              "index_row": 99
+            },
+            "seed_signal": {
+              "scan_row": 104,
+              "probe": 104,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 5
+            },
+            "silent_station": {
+              "scan_row": 52,
+              "neg": 52
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 737,
+          "index_build_calls": 7,
+          "row_insertions_total": 54,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "awake": 26
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 205,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 207,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 208,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 208,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "silent": 24
+              }
+            },
+            {
+              "stratum": 2,
+              "round": 2,
+              "work": 52,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 2,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "tip",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "tip"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "tip"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout": "star",
+      "width_arg": 24,
+      "path_edges": 24,
+      "station_rows": 25,
+      "production": {
+        "work": 3531,
+        "rounds": 6,
+        "result_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 51,
+            "added": {
+              "awake": 25
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 76,
+            "added": {
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 702,
+            "added": {
+              "audible": 1,
+              "emits": 24
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 1326,
+            "added": {
+              "audible": 24
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 1326,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 50,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 25,
+          "awake": 25,
+          "emits": 25,
+          "offline": 0,
+          "path": 24,
+          "silent": 0,
+          "source": 1,
+          "station": 25
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 683,
+          "work_rows_only_billing": 555,
+          "counts": {
+            "scan_row": 257,
+            "probe": 128,
+            "index_row": 148,
+            "neg": 150
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 125,
+              "neg": 125
+            },
+            "seed_signal": {
+              "scan_row": 5,
+              "probe": 5,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 51
+            },
+            "pass_signal": {
+              "scan_row": 51,
+              "probe": 123,
+              "index_row": 144
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 778,
+          "index_build_calls": 6,
+          "row_insertions_total": 75,
+          "rounds": 6,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 128,
+              "added": {
+                "audible": 1,
+                "emits": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 200,
+              "added": {
+                "audible": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 200,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93"
+        },
+        "adaptive": {
+          "work": 677,
+          "work_rows_only_billing": 552,
+          "counts": {
+            "scan_row": 254,
+            "probe": 125,
+            "index_row": 148,
+            "neg": 150
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 125,
+              "neg": 125
+            },
+            "seed_signal": {
+              "scan_row": 4,
+              "probe": 4,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 51
+            },
+            "pass_signal": {
+              "scan_row": 49,
+              "probe": 121,
+              "index_row": 144
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "emits.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 778,
+          "index_build_calls": 6,
+          "row_insertions_total": 75,
+          "rounds": 6,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 128,
+              "added": {
+                "audible": 1,
+                "emits": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 198,
+              "added": {
+                "audible": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 198,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93"
+        },
+        "reordered": {
+          "work": 1019,
+          "work_rows_only_billing": 723,
+          "counts": {
+            "scan_row": 401,
+            "probe": 296,
+            "index_row": 172,
+            "neg": 150
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 125,
+              "neg": 125
+            },
+            "pass_signal": {
+              "scan_row": 100,
+              "probe": 196,
+              "index_row": 168
+            },
+            "seed_signal": {
+              "scan_row": 100,
+              "probe": 100,
+              "index_row": 4
+            },
+            "hear_any": {
+              "scan_row": 51
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 778,
+          "index_build_calls": 6,
+          "row_insertions_total": 75,
+          "rounds": 6,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 199,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 224,
+              "added": {
+                "audible": 1,
+                "emits": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 248,
+              "added": {
+                "audible": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 248,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 25,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "tip000",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip000"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "tip000"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "tip000"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip000"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "tip001",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip001"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "tip001"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "tip001"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip001"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "tip002",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip002"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "tip002"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "tip002"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "tip002"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout": "bush",
+      "width_arg": 24,
+      "path_edges": 24,
+      "station_rows": 25,
+      "production": {
+        "work": 4041,
+        "rounds": 7,
+        "result_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 51,
+            "added": {
+              "awake": 25
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 76,
+            "added": {
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 302,
+            "added": {
+              "audible": 1,
+              "emits": 8
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 910,
+            "added": {
+              "audible": 8,
+              "emits": 16
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 1326,
+            "added": {
+              "audible": 16
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 6,
+            "work": 1326,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 50,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 25,
+          "awake": 25,
+          "emits": 25,
+          "offline": 0,
+          "path": 24,
+          "silent": 0,
+          "source": 1,
+          "station": 25
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 787,
+          "work_rows_only_billing": 641,
+          "counts": {
+            "scan_row": 301,
+            "probe": 146,
+            "index_row": 165,
+            "neg": 175
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 150,
+              "neg": 150
+            },
+            "seed_signal": {
+              "scan_row": 6,
+              "probe": 6,
+              "index_row": 5
+            },
+            "hear_any": {
+              "scan_row": 60
+            },
+            "pass_signal": {
+              "scan_row": 60,
+              "probe": 140,
+              "index_row": 160
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 905,
+          "index_build_calls": 7,
+          "row_insertions_total": 75,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 52,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 80,
+              "added": {
+                "audible": 1,
+                "emits": 8
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 152,
+              "added": {
+                "audible": 8,
+                "emits": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 200,
+              "added": {
+                "audible": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 200,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73"
+        },
+        "adaptive": {
+          "work": 781,
+          "work_rows_only_billing": 638,
+          "counts": {
+            "scan_row": 298,
+            "probe": 143,
+            "index_row": 165,
+            "neg": 175
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 150,
+              "neg": 150
+            },
+            "seed_signal": {
+              "scan_row": 5,
+              "probe": 5,
+              "index_row": 5
+            },
+            "hear_any": {
+              "scan_row": 60
+            },
+            "pass_signal": {
+              "scan_row": 58,
+              "probe": 138,
+              "index_row": 160
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "emits.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 905,
+          "index_build_calls": 7,
+          "row_insertions_total": 75,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 53,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 80,
+              "added": {
+                "audible": 1,
+                "emits": 8
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 152,
+              "added": {
+                "audible": 8,
+                "emits": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 198,
+              "added": {
+                "audible": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 198,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "pass_signal",
+              "order": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73"
+        },
+        "reordered": {
+          "work": 1235,
+          "work_rows_only_billing": 865,
+          "counts": {
+            "scan_row": 485,
+            "probe": 370,
+            "index_row": 205,
+            "neg": 175
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 150,
+              "neg": 150
+            },
+            "pass_signal": {
+              "scan_row": 125,
+              "probe": 245,
+              "index_row": 200
+            },
+            "seed_signal": {
+              "scan_row": 125,
+              "probe": 125,
+              "index_row": 5
+            },
+            "hear_any": {
+              "scan_row": 60
+            },
+            "silent_station": {
+              "scan_row": 25,
+              "neg": 25
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 905,
+          "index_build_calls": 7,
+          "row_insertions_total": 75,
+          "rounds": 7,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 25
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 199,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 208,
+              "added": {
+                "audible": 1,
+                "emits": 8
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 232,
+              "added": {
+                "audible": 8,
+                "emits": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 248,
+              "added": {
+                "audible": 16
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 248,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 50,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 25,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "b000",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b000"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "b000"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "b000"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b000"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "b001",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b001"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "b001"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "b001"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b001"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "b002",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b002"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "b002"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "b002"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "b002"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout": "diamond",
+      "width_arg": 24,
+      "path_edges": 24,
+      "station_rows": 24,
+      "production": {
+        "work": 18550,
+        "rounds": 27,
+        "result_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17",
+        "per_round": [
+          {
+            "stratum": 1,
+            "round": 1,
+            "work": 49,
+            "added": {
+              "awake": 24
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 2,
+            "work": 73,
+            "added": {
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 3,
+            "work": 147,
+            "added": {
+              "audible": 1,
+              "emits": 2
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 4,
+            "work": 247,
+            "added": {
+              "audible": 2,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 5,
+            "work": 297,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 6,
+            "work": 347,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 7,
+            "work": 397,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 8,
+            "work": 447,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 9,
+            "work": 497,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 10,
+            "work": 547,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 11,
+            "work": 597,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 12,
+            "work": 647,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 13,
+            "work": 697,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 14,
+            "work": 747,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 15,
+            "work": 797,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 16,
+            "work": 847,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 17,
+            "work": 897,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 18,
+            "work": 947,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 19,
+            "work": 997,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 20,
+            "work": 1047,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 21,
+            "work": 1097,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 22,
+            "work": 1147,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 23,
+            "work": 1197,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 24,
+            "work": 1247,
+            "added": {
+              "audible": 1,
+              "emits": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 25,
+            "work": 1273,
+            "added": {
+              "audible": 1
+            }
+          },
+          {
+            "stratum": 1,
+            "round": 26,
+            "work": 1273,
+            "added": {}
+          },
+          {
+            "stratum": 2,
+            "round": 1,
+            "work": 48,
+            "added": {}
+          }
+        ],
+        "relation_counts": {
+          "audible": 24,
+          "awake": 24,
+          "emits": 24,
+          "offline": 0,
+          "path": 24,
+          "silent": 0,
+          "source": 1,
+          "station": 24
+        }
+      },
+      "strategies": {
+        "lookup": {
+          "work": 3371,
+          "work_rows_only_billing": 2679,
+          "counts": {
+            "scan_row": 1318,
+            "probe": 692,
+            "index_row": 713,
+            "neg": 648
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 624,
+              "neg": 624
+            },
+            "seed_signal": {
+              "scan_row": 26,
+              "probe": 26,
+              "index_row": 25
+            },
+            "hear_any": {
+              "scan_row": 322
+            },
+            "pass_signal": {
+              "scan_row": 322,
+              "probe": 666,
+              "index_row": 688
+            },
+            "silent_station": {
+              "scan_row": 24,
+              "neg": 24
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 3636,
+          "index_build_calls": 27,
+          "row_insertions_total": 72,
+          "rounds": 27,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 50,
+              "added": {
+                "awake": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 51,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 60,
+              "added": {
+                "audible": 1,
+                "emits": 2
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 72,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 78,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 84,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 90,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 96,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 102,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 108,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 114,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 120,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 126,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 132,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 138,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 144,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 150,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 156,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 162,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 168,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 174,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 180,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 186,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 192,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 195,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 195,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 48,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17"
+        },
+        "adaptive": {
+          "work": 3369,
+          "work_rows_only_billing": 2678,
+          "counts": {
+            "scan_row": 1317,
+            "probe": 691,
+            "index_row": 713,
+            "neg": 648
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 624,
+              "neg": 624
+            },
+            "seed_signal": {
+              "scan_row": 25,
+              "probe": 25,
+              "index_row": 25
+            },
+            "hear_any": {
+              "scan_row": 322
+            },
+            "pass_signal": {
+              "scan_row": 322,
+              "probe": 666,
+              "index_row": 688
+            },
+            "silent_station": {
+              "scan_row": 24,
+              "neg": 24
+            }
+          },
+          "used_indexes": [
+            "awake.station",
+            "path.origin"
+          ],
+          "index_build_entries_total": 3636,
+          "index_build_calls": 27,
+          "row_insertions_total": 72,
+          "rounds": 27,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 48,
+              "added": {
+                "awake": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 51,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 60,
+              "added": {
+                "audible": 1,
+                "emits": 2
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 72,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 78,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 84,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 90,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 96,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 102,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 108,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 114,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 120,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 126,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 132,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 138,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 144,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 150,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 156,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 162,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 168,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 174,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 180,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 186,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 192,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 195,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 195,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 48,
+              "added": {}
+            }
+          ],
+          "orders": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 1,
+              "rule": "seed_signal",
+              "order": [
+                1,
+                0
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "rule": "pass_signal",
+              "order": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "rule": "seed_signal",
+              "order": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17"
+        },
+        "reordered": {
+          "work": 5587,
+          "work_rows_only_billing": 3787,
+          "counts": {
+            "scan_row": 2170,
+            "probe": 1800,
+            "index_row": 969,
+            "neg": 648
+          },
+          "rule_counts": {
+            "awake_station": {
+              "scan_row": 624,
+              "neg": 624
+            },
+            "pass_signal": {
+              "scan_row": 600,
+              "probe": 1200,
+              "index_row": 944
+            },
+            "seed_signal": {
+              "scan_row": 600,
+              "probe": 600,
+              "index_row": 25
+            },
+            "hear_any": {
+              "scan_row": 322
+            },
+            "silent_station": {
+              "scan_row": 24,
+              "neg": 24
+            }
+          },
+          "used_indexes": [
+            "emits.station",
+            "path.target",
+            "source.station"
+          ],
+          "index_build_entries_total": 3636,
+          "index_build_calls": 27,
+          "row_insertions_total": 72,
+          "rounds": 27,
+          "per_round": [
+            {
+              "stratum": 1,
+              "round": 1,
+              "work": 48,
+              "added": {
+                "awake": 24
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 2,
+              "work": 193,
+              "added": {
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 3,
+              "work": 196,
+              "added": {
+                "audible": 1,
+                "emits": 2
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 4,
+              "work": 200,
+              "added": {
+                "audible": 2,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 5,
+              "work": 202,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 6,
+              "work": 204,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 7,
+              "work": 206,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 8,
+              "work": 208,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 9,
+              "work": 210,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 10,
+              "work": 212,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 11,
+              "work": 214,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 12,
+              "work": 216,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 13,
+              "work": 218,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 14,
+              "work": 220,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 15,
+              "work": 222,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 16,
+              "work": 224,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 17,
+              "work": 226,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 18,
+              "work": 228,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 19,
+              "work": 230,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 20,
+              "work": 232,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 21,
+              "work": 234,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 22,
+              "work": 236,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 23,
+              "work": 238,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 24,
+              "work": 240,
+              "added": {
+                "audible": 1,
+                "emits": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 25,
+              "work": 241,
+              "added": {
+                "audible": 1
+              }
+            },
+            {
+              "stratum": 1,
+              "round": 26,
+              "work": 241,
+              "added": {}
+            },
+            {
+              "stratum": 2,
+              "round": 1,
+              "work": 48,
+              "added": {}
+            }
+          ],
+          "orders": [],
+          "result_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17"
+        }
+      },
+      "parity": {
+        "lookup": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "adaptive": {
+          "result_hash_same": true,
+          "witness_exact": true,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 0,
+          "support_drift_rows": 0,
+          "examples": []
+        },
+        "reordered": {
+          "result_hash_same": true,
+          "witness_exact": false,
+          "struct_drift_relations": 0,
+          "order_drift_rows": 24,
+          "support_drift_rows": 0,
+          "examples": [
+            {
+              "relation": "emits",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "hub"
+                  ]
+                ],
+                [
+                  "source",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 2,
+              "candidate_round": 2
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "a0",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "a0"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "a0"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "a0"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "a0"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "a1",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "a1"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "a1"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "a1"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "hub",
+                    "a1"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "hub",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 3,
+              "candidate_round": 3
+            },
+            {
+              "relation": "emits",
+              "row": [
+                "m",
+                "timing"
+              ],
+              "base_positive": [
+                [
+                  "emits",
+                  [
+                    "a0",
+                    "timing"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "a0",
+                    "m"
+                  ]
+                ],
+                [
+                  "awake",
+                  [
+                    "m"
+                  ]
+                ]
+              ],
+              "candidate_positive": [
+                [
+                  "awake",
+                  [
+                    "m"
+                  ]
+                ],
+                [
+                  "path",
+                  [
+                    "a0",
+                    "m"
+                  ]
+                ],
+                [
+                  "emits",
+                  [
+                    "a0",
+                    "timing"
+                  ]
+                ]
+              ],
+              "base_round": 4,
+              "candidate_round": 4
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

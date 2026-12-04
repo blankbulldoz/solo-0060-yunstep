@@ -1,0 +1,3952 @@
+{
+  "layouts": {
+    "bush": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 25,
+        "truncated": false
+      },
+      "input_hash": "307e8cd90cf59b9df67e45b21d1575ef368704fb46d2ec91a176393c606bb4ca",
+      "probes": {
+        "emits:[\"b000\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        },
+        "emits:[\"k0071\", \"timing\"]": {
+          "present": true,
+          "round": 4,
+          "stratum": 1
+        },
+        "emits:[\"zzz\", \"timing\"]": {
+          "present": false,
+          "round": null,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"k0071\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 4,
+              "row": [
+                "k0071",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "b007",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "b007",
+                    "k0071"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "k0071"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 3,
+              "row": [
+                "b007",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "emits",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "path",
+                  "row": [
+                    "hub",
+                    "b007"
+                  ]
+                },
+                {
+                  "node": 6,
+                  "relation": "awake",
+                  "row": [
+                    "b007"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "b007",
+                "k0071"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "k0071"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "k0071"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "k0071"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 4,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 2,
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "rule": "seed_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 8,
+                  "relation": "source",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 9,
+                  "relation": "awake",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "hub",
+                "b007"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "b007"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 6,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "b007"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 10,
+                  "relation": "station",
+                  "row": [
+                    "b007"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "k0071"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 8,
+              "kind": "fact",
+              "relation": "source",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "hub"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 9,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "hub"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 11,
+                  "relation": "station",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "b007"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 11,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "hub"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 0,
+          "root": 0,
+          "truncated": false
+        }
+      },
+      "receipt_replay_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73",
+      "result_hash": "e69f8eadb4c6d27c5b86c1b04a407cff1f80da33c894a700b9e939578a297a73",
+      "rounds": 7,
+      "work": 4041
+    },
+    "chain": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 25,
+        "truncated": false
+      },
+      "input_hash": "a4cbe6479f83463fa8f5e13448ffaabb251879df6af0b2c782bf1f05ec7cd6d5",
+      "probes": {
+        "emits:[\"n000\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        },
+        "emits:[\"n023\", \"timing\"]": {
+          "present": true,
+          "round": 26,
+          "stratum": 1
+        },
+        "emits:[\"n999\", \"timing\"]": {
+          "present": false,
+          "round": null,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"n023\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 26,
+              "row": [
+                "n023",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "n022",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "n022",
+                    "n023"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "n023"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 25,
+              "row": [
+                "n022",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "emits",
+                  "row": [
+                    "n021",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "path",
+                  "row": [
+                    "n021",
+                    "n022"
+                  ]
+                },
+                {
+                  "node": 6,
+                  "relation": "awake",
+                  "row": [
+                    "n022"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n022",
+                "n023"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n023"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n023"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "n023"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 4,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 24,
+              "row": [
+                "n021",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 8,
+                  "relation": "emits",
+                  "row": [
+                    "n020",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 9,
+                  "relation": "path",
+                  "row": [
+                    "n020",
+                    "n021"
+                  ]
+                },
+                {
+                  "node": 10,
+                  "relation": "awake",
+                  "row": [
+                    "n021"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n021",
+                "n022"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n022"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 6,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n022"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 11,
+                  "relation": "station",
+                  "row": [
+                    "n022"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n023"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 8,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 23,
+              "row": [
+                "n020",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 12,
+                  "relation": "emits",
+                  "row": [
+                    "n019",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 13,
+                  "relation": "path",
+                  "row": [
+                    "n019",
+                    "n020"
+                  ]
+                },
+                {
+                  "node": 14,
+                  "relation": "awake",
+                  "row": [
+                    "n020"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 9,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n020",
+                "n021"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n021"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 10,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n021"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 15,
+                  "relation": "station",
+                  "row": [
+                    "n021"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 11,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n022"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 12,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 22,
+              "row": [
+                "n019",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 16,
+                  "relation": "emits",
+                  "row": [
+                    "n018",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 17,
+                  "relation": "path",
+                  "row": [
+                    "n018",
+                    "n019"
+                  ]
+                },
+                {
+                  "node": 18,
+                  "relation": "awake",
+                  "row": [
+                    "n019"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 13,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n019",
+                "n020"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n020"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 14,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n020"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 19,
+                  "relation": "station",
+                  "row": [
+                    "n020"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 15,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n021"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 16,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 21,
+              "row": [
+                "n018",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 20,
+                  "relation": "emits",
+                  "row": [
+                    "n017",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 21,
+                  "relation": "path",
+                  "row": [
+                    "n017",
+                    "n018"
+                  ]
+                },
+                {
+                  "node": 22,
+                  "relation": "awake",
+                  "row": [
+                    "n018"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 17,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n018",
+                "n019"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n019"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 18,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n019"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 23,
+                  "relation": "station",
+                  "row": [
+                    "n019"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n020"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 20,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 20,
+              "row": [
+                "n017",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 24,
+                  "relation": "emits",
+                  "row": [
+                    "n016",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 25,
+                  "relation": "path",
+                  "row": [
+                    "n016",
+                    "n017"
+                  ]
+                },
+                {
+                  "node": 26,
+                  "relation": "awake",
+                  "row": [
+                    "n017"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 21,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n017",
+                "n018"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n018"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 22,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n018"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 27,
+                  "relation": "station",
+                  "row": [
+                    "n018"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 23,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n019"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 24,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 19,
+              "row": [
+                "n016",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 28,
+                  "relation": "emits",
+                  "row": [
+                    "n015",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 29,
+                  "relation": "path",
+                  "row": [
+                    "n015",
+                    "n016"
+                  ]
+                },
+                {
+                  "node": 30,
+                  "relation": "awake",
+                  "row": [
+                    "n016"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 25,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n016",
+                "n017"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n017"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 26,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n017"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 31,
+                  "relation": "station",
+                  "row": [
+                    "n017"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 27,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n018"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 28,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 18,
+              "row": [
+                "n015",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 32,
+                  "relation": "emits",
+                  "row": [
+                    "n014",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 33,
+                  "relation": "path",
+                  "row": [
+                    "n014",
+                    "n015"
+                  ]
+                },
+                {
+                  "node": 34,
+                  "relation": "awake",
+                  "row": [
+                    "n015"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 29,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n015",
+                "n016"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n016"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 30,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n016"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 35,
+                  "relation": "station",
+                  "row": [
+                    "n016"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 31,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n017"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 32,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 17,
+              "row": [
+                "n014",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 36,
+                  "relation": "emits",
+                  "row": [
+                    "n013",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 37,
+                  "relation": "path",
+                  "row": [
+                    "n013",
+                    "n014"
+                  ]
+                },
+                {
+                  "node": 38,
+                  "relation": "awake",
+                  "row": [
+                    "n014"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 33,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n014",
+                "n015"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n015"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 34,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n015"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 39,
+                  "relation": "station",
+                  "row": [
+                    "n015"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 35,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n016"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 36,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 16,
+              "row": [
+                "n013",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 40,
+                  "relation": "emits",
+                  "row": [
+                    "n012",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 41,
+                  "relation": "path",
+                  "row": [
+                    "n012",
+                    "n013"
+                  ]
+                },
+                {
+                  "node": 42,
+                  "relation": "awake",
+                  "row": [
+                    "n013"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 37,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n013",
+                "n014"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n014"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 38,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n014"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 43,
+                  "relation": "station",
+                  "row": [
+                    "n014"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 39,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n015"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 40,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 15,
+              "row": [
+                "n012",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 44,
+                  "relation": "emits",
+                  "row": [
+                    "n011",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 45,
+                  "relation": "path",
+                  "row": [
+                    "n011",
+                    "n012"
+                  ]
+                },
+                {
+                  "node": 46,
+                  "relation": "awake",
+                  "row": [
+                    "n012"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 41,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n012",
+                "n013"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n013"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 42,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n013"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 47,
+                  "relation": "station",
+                  "row": [
+                    "n013"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 43,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n014"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 44,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 14,
+              "row": [
+                "n011",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 48,
+                  "relation": "emits",
+                  "row": [
+                    "n010",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 49,
+                  "relation": "path",
+                  "row": [
+                    "n010",
+                    "n011"
+                  ]
+                },
+                {
+                  "node": 50,
+                  "relation": "awake",
+                  "row": [
+                    "n011"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 45,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n011",
+                "n012"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n012"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 46,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n012"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 51,
+                  "relation": "station",
+                  "row": [
+                    "n012"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 47,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n013"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 48,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 13,
+              "row": [
+                "n010",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 52,
+                  "relation": "emits",
+                  "row": [
+                    "n009",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 53,
+                  "relation": "path",
+                  "row": [
+                    "n009",
+                    "n010"
+                  ]
+                },
+                {
+                  "node": 54,
+                  "relation": "awake",
+                  "row": [
+                    "n010"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 49,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n010",
+                "n011"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n011"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 50,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n011"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 55,
+                  "relation": "station",
+                  "row": [
+                    "n011"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 51,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n012"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 52,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 12,
+              "row": [
+                "n009",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 56,
+                  "relation": "emits",
+                  "row": [
+                    "n008",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 57,
+                  "relation": "path",
+                  "row": [
+                    "n008",
+                    "n009"
+                  ]
+                },
+                {
+                  "node": 58,
+                  "relation": "awake",
+                  "row": [
+                    "n009"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 53,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n009",
+                "n010"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n010"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 54,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n010"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 59,
+                  "relation": "station",
+                  "row": [
+                    "n010"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 55,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n011"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 56,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 11,
+              "row": [
+                "n008",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": null,
+                  "relation": "emits",
+                  "row": [
+                    "n007",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": null,
+                  "relation": "path",
+                  "row": [
+                    "n007",
+                    "n008"
+                  ]
+                },
+                {
+                  "node": null,
+                  "relation": "awake",
+                  "row": [
+                    "n008"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 57,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "n008",
+                "n009"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "n009"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 58,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "n009"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": null,
+                  "relation": "station",
+                  "row": [
+                    "n009"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 59,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "n010"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 4,
+          "root": 0,
+          "truncated": true
+        }
+      },
+      "receipt_replay_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb",
+      "result_hash": "16c2614839270e9642fa46862dcb70fc563fcd9ab5f87d89fe7d34ccdf36c7cb",
+      "rounds": 29,
+      "work": 19953
+    },
+    "diamond": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 24,
+        "truncated": false
+      },
+      "input_hash": "58c2784381dbae096187d8092312c1a3e7cce15ae061ce8f582fbac6af017dba",
+      "probes": {
+        "emits:[\"a0\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        },
+        "emits:[\"c019\", \"timing\"]": {
+          "present": true,
+          "round": 24,
+          "stratum": 1
+        },
+        "emits:[\"m\", \"timing\"]": {
+          "present": true,
+          "round": 4,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"c019\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 24,
+              "row": [
+                "c019",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "c018",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "c018",
+                    "c019"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "c019"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 23,
+              "row": [
+                "c018",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "emits",
+                  "row": [
+                    "c017",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "path",
+                  "row": [
+                    "c017",
+                    "c018"
+                  ]
+                },
+                {
+                  "node": 6,
+                  "relation": "awake",
+                  "row": [
+                    "c018"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c018",
+                "c019"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c019"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c019"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "c019"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 4,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 22,
+              "row": [
+                "c017",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 8,
+                  "relation": "emits",
+                  "row": [
+                    "c016",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 9,
+                  "relation": "path",
+                  "row": [
+                    "c016",
+                    "c017"
+                  ]
+                },
+                {
+                  "node": 10,
+                  "relation": "awake",
+                  "row": [
+                    "c017"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c017",
+                "c018"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c018"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 6,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c018"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 11,
+                  "relation": "station",
+                  "row": [
+                    "c018"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c019"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 8,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 21,
+              "row": [
+                "c016",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 12,
+                  "relation": "emits",
+                  "row": [
+                    "c015",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 13,
+                  "relation": "path",
+                  "row": [
+                    "c015",
+                    "c016"
+                  ]
+                },
+                {
+                  "node": 14,
+                  "relation": "awake",
+                  "row": [
+                    "c016"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 9,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c016",
+                "c017"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c017"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 10,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c017"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 15,
+                  "relation": "station",
+                  "row": [
+                    "c017"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 11,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c018"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 12,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 20,
+              "row": [
+                "c015",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 16,
+                  "relation": "emits",
+                  "row": [
+                    "c014",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 17,
+                  "relation": "path",
+                  "row": [
+                    "c014",
+                    "c015"
+                  ]
+                },
+                {
+                  "node": 18,
+                  "relation": "awake",
+                  "row": [
+                    "c015"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 13,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c015",
+                "c016"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c016"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 14,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c016"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 19,
+                  "relation": "station",
+                  "row": [
+                    "c016"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 15,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c017"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 16,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 19,
+              "row": [
+                "c014",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 20,
+                  "relation": "emits",
+                  "row": [
+                    "c013",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 21,
+                  "relation": "path",
+                  "row": [
+                    "c013",
+                    "c014"
+                  ]
+                },
+                {
+                  "node": 22,
+                  "relation": "awake",
+                  "row": [
+                    "c014"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 17,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c014",
+                "c015"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c015"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 18,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c015"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 23,
+                  "relation": "station",
+                  "row": [
+                    "c015"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c016"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 20,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 18,
+              "row": [
+                "c013",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 24,
+                  "relation": "emits",
+                  "row": [
+                    "c012",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 25,
+                  "relation": "path",
+                  "row": [
+                    "c012",
+                    "c013"
+                  ]
+                },
+                {
+                  "node": 26,
+                  "relation": "awake",
+                  "row": [
+                    "c013"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 21,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c013",
+                "c014"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c014"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 22,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c014"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 27,
+                  "relation": "station",
+                  "row": [
+                    "c014"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 23,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c015"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 24,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 17,
+              "row": [
+                "c012",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 28,
+                  "relation": "emits",
+                  "row": [
+                    "c011",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 29,
+                  "relation": "path",
+                  "row": [
+                    "c011",
+                    "c012"
+                  ]
+                },
+                {
+                  "node": 30,
+                  "relation": "awake",
+                  "row": [
+                    "c012"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 25,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c012",
+                "c013"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c013"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 26,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c013"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 31,
+                  "relation": "station",
+                  "row": [
+                    "c013"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 27,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c014"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 28,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 16,
+              "row": [
+                "c011",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 32,
+                  "relation": "emits",
+                  "row": [
+                    "c010",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 33,
+                  "relation": "path",
+                  "row": [
+                    "c010",
+                    "c011"
+                  ]
+                },
+                {
+                  "node": 34,
+                  "relation": "awake",
+                  "row": [
+                    "c011"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 29,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c011",
+                "c012"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c012"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 30,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c012"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 35,
+                  "relation": "station",
+                  "row": [
+                    "c012"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 31,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c013"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 32,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 15,
+              "row": [
+                "c010",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 36,
+                  "relation": "emits",
+                  "row": [
+                    "c009",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 37,
+                  "relation": "path",
+                  "row": [
+                    "c009",
+                    "c010"
+                  ]
+                },
+                {
+                  "node": 38,
+                  "relation": "awake",
+                  "row": [
+                    "c010"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 33,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c010",
+                "c011"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c011"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 34,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c011"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 39,
+                  "relation": "station",
+                  "row": [
+                    "c011"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 35,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c012"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 36,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 14,
+              "row": [
+                "c009",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 40,
+                  "relation": "emits",
+                  "row": [
+                    "c008",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 41,
+                  "relation": "path",
+                  "row": [
+                    "c008",
+                    "c009"
+                  ]
+                },
+                {
+                  "node": 42,
+                  "relation": "awake",
+                  "row": [
+                    "c009"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 37,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c009",
+                "c010"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c010"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 38,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c010"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 43,
+                  "relation": "station",
+                  "row": [
+                    "c010"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 39,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c011"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 40,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 13,
+              "row": [
+                "c008",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 44,
+                  "relation": "emits",
+                  "row": [
+                    "c007",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 45,
+                  "relation": "path",
+                  "row": [
+                    "c007",
+                    "c008"
+                  ]
+                },
+                {
+                  "node": 46,
+                  "relation": "awake",
+                  "row": [
+                    "c008"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 41,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c008",
+                "c009"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c009"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 42,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c009"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 47,
+                  "relation": "station",
+                  "row": [
+                    "c009"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 43,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c010"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 44,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 12,
+              "row": [
+                "c007",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 48,
+                  "relation": "emits",
+                  "row": [
+                    "c006",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 49,
+                  "relation": "path",
+                  "row": [
+                    "c006",
+                    "c007"
+                  ]
+                },
+                {
+                  "node": 50,
+                  "relation": "awake",
+                  "row": [
+                    "c007"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 45,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c007",
+                "c008"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c008"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 46,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c008"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 51,
+                  "relation": "station",
+                  "row": [
+                    "c008"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 47,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c009"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 48,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 11,
+              "row": [
+                "c006",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 52,
+                  "relation": "emits",
+                  "row": [
+                    "c005",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 53,
+                  "relation": "path",
+                  "row": [
+                    "c005",
+                    "c006"
+                  ]
+                },
+                {
+                  "node": 54,
+                  "relation": "awake",
+                  "row": [
+                    "c006"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 49,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c006",
+                "c007"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c007"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 50,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c007"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 55,
+                  "relation": "station",
+                  "row": [
+                    "c007"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 51,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c008"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 52,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 10,
+              "row": [
+                "c005",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 56,
+                  "relation": "emits",
+                  "row": [
+                    "c004",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 57,
+                  "relation": "path",
+                  "row": [
+                    "c004",
+                    "c005"
+                  ]
+                },
+                {
+                  "node": 58,
+                  "relation": "awake",
+                  "row": [
+                    "c005"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 53,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c005",
+                "c006"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c006"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 54,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c006"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 59,
+                  "relation": "station",
+                  "row": [
+                    "c006"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 55,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c007"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [],
+              "id": 56,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 9,
+              "row": [
+                "c004",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": null,
+                  "relation": "emits",
+                  "row": [
+                    "c003",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": null,
+                  "relation": "path",
+                  "row": [
+                    "c003",
+                    "c004"
+                  ]
+                },
+                {
+                  "node": null,
+                  "relation": "awake",
+                  "row": [
+                    "c004"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 57,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "c004",
+                "c005"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "c005"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 58,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "c005"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": null,
+                  "relation": "station",
+                  "row": [
+                    "c005"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 59,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "c006"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 4,
+          "root": 0,
+          "truncated": true
+        },
+        "emits:[\"m\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 4,
+              "row": [
+                "m",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "a0",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "a0",
+                    "m"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "m"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 3,
+              "row": [
+                "a0",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "emits",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "path",
+                  "row": [
+                    "hub",
+                    "a0"
+                  ]
+                },
+                {
+                  "node": 6,
+                  "relation": "awake",
+                  "row": [
+                    "a0"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "a0",
+                "m"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "m"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "m"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "m"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 4,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 2,
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "rule": "seed_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 8,
+                  "relation": "source",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 9,
+                  "relation": "awake",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "hub",
+                "a0"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "a0"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 6,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "a0"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 10,
+                  "relation": "station",
+                  "row": [
+                    "a0"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "m"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 8,
+              "kind": "fact",
+              "relation": "source",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "hub"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 9,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "hub"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 11,
+                  "relation": "station",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "a0"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 11,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "hub"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 0,
+          "root": 0,
+          "truncated": false
+        }
+      },
+      "receipt_replay_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17",
+      "result_hash": "ce5d2e1608b67b3a4a0d5db9482c87a535effc3ad5b16c8ed48e3c893200cb17",
+      "rounds": 27,
+      "work": 18550
+    },
+    "fan": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 2,
+        "truncated": false
+      },
+      "input_hash": "2ac5f3bc23b94c0c9160b30a41dae514c7fa7a2def7c8dbbcf3c69faa566382a",
+      "probes": {
+        "emits:[\"fan000\", \"timing\"]": {
+          "present": false,
+          "round": null,
+          "stratum": 1
+        },
+        "emits:[\"hub\", \"timing\"]": {
+          "present": true,
+          "round": 2,
+          "stratum": 1
+        },
+        "emits:[\"tip\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"tip\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 3,
+              "row": [
+                "tip",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "hub",
+                    "tip"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "tip"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 2,
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "rule": "seed_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "source",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "awake",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "hub",
+                "tip"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "tip"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "tip"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 6,
+                  "relation": "station",
+                  "row": [
+                    "tip"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "kind": "fact",
+              "relation": "source",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "hub"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 5,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "hub"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "tip"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "hub"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 0,
+          "root": 0,
+          "truncated": false
+        }
+      },
+      "receipt_replay_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906",
+      "result_hash": "b5fa73b0ea2df41369a07fe16c6352db461e06fcd42095e2d0c9f2baf72be906",
+      "rounds": 7,
+      "work": 681
+    },
+    "propagation": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 8,
+        "truncated": false
+      },
+      "input_hash": "cba04cb0e6992589114ce5144f74f1de500964a0143bceed682e45e637858767",
+      "probes": {
+        "emits:[\"cold\", \"sync\"]": {
+          "present": false,
+          "round": null,
+          "stratum": 1
+        },
+        "emits:[\"ridge\", \"sync\"]": {
+          "present": true,
+          "round": 4,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"ridge\", \"sync\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 4,
+              "row": [
+                "ridge",
+                "sync"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "relay",
+                    "sync"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "relay",
+                    "ridge"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "ridge"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 3,
+              "row": [
+                "relay",
+                "sync"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "emits",
+                  "row": [
+                    "hub",
+                    "sync"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "path",
+                  "row": [
+                    "hub",
+                    "relay"
+                  ]
+                },
+                {
+                  "node": 6,
+                  "relation": "awake",
+                  "row": [
+                    "relay"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "relay",
+                "ridge"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "ridge"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "ridge"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "ridge"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 4,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 2,
+              "row": [
+                "hub",
+                "sync"
+              ],
+              "rule": "seed_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 8,
+                  "relation": "source",
+                  "row": [
+                    "hub",
+                    "sync"
+                  ]
+                },
+                {
+                  "node": 9,
+                  "relation": "awake",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "hub",
+                "relay"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "relay"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 6,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "relay"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 10,
+                  "relation": "station",
+                  "row": [
+                    "relay"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "ridge"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 8,
+              "kind": "fact",
+              "relation": "source",
+              "row": [
+                "hub",
+                "sync"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "hub"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 9,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "hub"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 11,
+                  "relation": "station",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 10,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "relay"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 11,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "hub"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 0,
+          "root": 0,
+          "truncated": false
+        }
+      },
+      "receipt_replay_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7",
+      "result_hash": "158201664e40ea8ce9891046e2c8254d313c0e0858016386415b54ca1c1ea3f7",
+      "rounds": 7,
+      "work": 605
+    },
+    "star": {
+      "compare_self": {
+        "added_count": 0,
+        "removed_count": 0,
+        "shared_count": 25,
+        "truncated": false
+      },
+      "input_hash": "c01935d8e30b8db56703393a475db4dfdf259f37fa6c46bb670317d9d093011b",
+      "probes": {
+        "emits:[\"tip000\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        },
+        "emits:[\"tip023\", \"timing\"]": {
+          "present": true,
+          "round": 3,
+          "stratum": 1
+        }
+      },
+      "proofs": {
+        "emits:[\"tip023\", \"timing\"]": {
+          "nodes": [
+            {
+              "absent": [],
+              "id": 0,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 3,
+              "row": [
+                "tip023",
+                "timing"
+              ],
+              "rule": "pass_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 1,
+                  "relation": "emits",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 2,
+                  "relation": "path",
+                  "row": [
+                    "hub",
+                    "tip023"
+                  ]
+                },
+                {
+                  "node": 3,
+                  "relation": "awake",
+                  "row": [
+                    "tip023"
+                  ]
+                }
+              ]
+            },
+            {
+              "absent": [],
+              "id": 1,
+              "kind": "rule",
+              "relation": "emits",
+              "round": 2,
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "rule": "seed_signal",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 4,
+                  "relation": "source",
+                  "row": [
+                    "hub",
+                    "timing"
+                  ]
+                },
+                {
+                  "node": 5,
+                  "relation": "awake",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "kind": "fact",
+              "relation": "path",
+              "row": [
+                "hub",
+                "tip023"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "tip023"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 3,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "tip023"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 6,
+                  "relation": "station",
+                  "row": [
+                    "tip023"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "kind": "fact",
+              "relation": "source",
+              "row": [
+                "hub",
+                "timing"
+              ],
+              "stratum": 0
+            },
+            {
+              "absent": [
+                {
+                  "relation": "offline",
+                  "row": [
+                    "hub"
+                  ],
+                  "stratum": 0
+                }
+              ],
+              "id": 5,
+              "kind": "rule",
+              "relation": "awake",
+              "round": 1,
+              "row": [
+                "hub"
+              ],
+              "rule": "awake_station",
+              "stratum": 1,
+              "supports": [
+                {
+                  "node": 7,
+                  "relation": "station",
+                  "row": [
+                    "hub"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "tip023"
+              ],
+              "stratum": 0
+            },
+            {
+              "id": 7,
+              "kind": "fact",
+              "relation": "station",
+              "row": [
+                "hub"
+              ],
+              "stratum": 0
+            }
+          ],
+          "omitted": 0,
+          "root": 0,
+          "truncated": false
+        }
+      },
+      "receipt_replay_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93",
+      "result_hash": "1aedaab7ec373fad060c733a36f474558a30ba8114b8a33a609f94049b016a93",
+      "rounds": 6,
+      "work": 3531
+    }
+  },
+  "tool": "examples.access_lab.snapshot"
+}

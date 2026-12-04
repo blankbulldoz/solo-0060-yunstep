@@ -21,9 +21,14 @@ python3 -m compileall -q yunstep examples
 python3 -m examples.desk_walk all
 python3 -m examples.labs chain --width 24 > /tmp/yunstep-chain.json
 python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
+python3 -m examples.labs star --width 24 > /tmp/yunstep-star.json
+python3 -m examples.labs diamond --width 24 > /tmp/yunstep-diamond.json
+python3 -m examples.access_lab report
+python3 -m examples.access_lab parity
+python3 -m examples.access_lab snapshot --check docs/decisions/assets/witness-snapshot-baseline.json
 ```
 
-`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
+`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同；`star`/`bush`/`diamond` 是一组连接选择率反转与多路径见证布局（边数同样等于宽度）。`access_lab` 用同一套轮次/见证逻辑对照固定顺序全扫描、按已绑定字段索引查找、随轮次调整三种候选访问策略，并经真实 HTTP 入口抓取见证基线。候选访问策略的实测数据、取舍与下一步建议见 [docs/decisions/0001-candidate-access-strategy.md](docs/decisions/0001-candidate-access-strategy.md)。独立测试套件仍延后；`access_lab parity` 与 `snapshot --check` 是本次候选访问改动的对照闸门，不替代完整测试套件。
 
 ## HTTP 入口
 
