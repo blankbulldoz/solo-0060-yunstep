@@ -3,7 +3,8 @@ from .differences import compare
 from .errors import Problem
 from .explain import explain
 from .receipts import issue
-from .results import page, probe
+from .results import inspected_row, page, probe
+from .supports import DEFAULT_SUPPORT_LIMIT, enumerate_supports, support_comparison
 from .validation import shape
 from .workbench import Workbench
 
@@ -19,6 +20,9 @@ class Api:
             'proof': (self._proof, ('run', 'relation', 'row'), ('nodes',)),
             'patch': (self._patch, ('run', 'changes'), ('limit',)),
             'compare': (self._compare, ('left', 'right', 'relation'), ('maximum',)),
+            'supports': (self._supports, ('run', 'relation', 'row'), ('support_limit',)),
+            'support_compare': (self._support_compare, ('left', 'right', 'relation'),
+                                ('maximum', 'support_limit')),
             'receipt': (self._receipt, ('run',), ()),
             'replay': (self._replay, ('receipt',), ('limit',)),
         }
@@ -54,6 +58,17 @@ class Api:
     def _compare(self, data):
         return compare(self._run(data['left']).model, self._run(data['right']).model,
                        data['relation'], data.get('maximum', 100))
+
+    def _supports(self, data):
+        model = self._run(data['run']).model
+        value = inspected_row(model, data['relation'], data['row'])
+        return enumerate_supports(model, data['relation'], value,
+                                  data.get('support_limit', DEFAULT_SUPPORT_LIMIT))
+
+    def _support_compare(self, data):
+        return support_comparison(self._run(data['left']).model, self._run(data['right']).model,
+                                  data['relation'], data.get('maximum', 100),
+                                  data.get('support_limit', DEFAULT_SUPPORT_LIMIT))
 
     def _receipt(self, data):
         run = self._run(data['run'])

@@ -71,3 +71,66 @@ export function renderComparison(diff) {
   }
   if (diff.truncated) container.append(textNode('p', '部分差异已省略'));
 }
+
+const statusLabel = {equal: '支持相同', changed: '支持改变', incomplete: '尚未查全'};
+
+function factLines(supports) {
+  return supports.map(support => support.facts
+    .map(fact => `${fact.relation} ${JSON.stringify(fact.row)}`).join('，'));
+}
+
+export function renderSupportComparison(diff, inspect) {
+  const container = element('comparison');
+  container.replaceChildren();
+  const heading = textNode('p',
+    `共有 ${diff.shared_count} 行 · 已逐项核对 ${diff.examined_count} 行 · 未查全额度外 ${diff.unexamined_count} 行`);
+  container.append(heading);
+  const summary = textNode('p',
+    `支持相同 ${diff.counts.equal} · 支持改变 ${diff.counts.changed} · 尚未查全 ${diff.counts.incomplete}`);
+  container.append(summary);
+  for (const item of diff.rows) {
+    const card = document.createElement('article');
+    card.className = `support-row ${item.status}`;
+    const title = document.createElement('strong');
+    title.textContent = `${diff.relation} ${JSON.stringify(item.row)} · ${statusLabel[item.status]}`;
+    card.append(title);
+    for (const text of factLines(item.lost)) card.append(textNode('small', `− 失去支持：${text}`, 'minus'));
+    for (const text of factLines(item.gained)) card.append(textNode('small', `+ 新增支持：${text}`, 'added'));
+    if (item.status === 'equal') {
+      card.append(textNode('small', `两侧各有 ${item.left_support_count} 种最小支持，集合完全一致`));
+    }
+    if (item.status === 'incomplete') {
+      card.append(textNode('small',
+        `支持额度 ${diff.support_limit} 内未查全（左 ${item.left_complete ? '查全' : '截断'} · 右 ${item.right_complete ? '查全' : '截断'}），方向不计入已证实改变`));
+    }
+    const button = textNode('button', '逐项查看支持');
+    button.addEventListener('click', () => inspect(item.row));
+    card.append(button);
+    container.append(card);
+  }
+  if (diff.unexamined_count) {
+    container.append(textNode('p', `另有 ${diff.unexamined_count} 个共有行超出本次共有行额度，未与已证实行混同。`));
+  }
+}
+
+export function renderSupportView(view) {
+  const container = element('comparison');
+  const card = document.createElement('article');
+  card.className = 'support-row';
+  const title = document.createElement('strong');
+  title.textContent = `${view.relation} ${JSON.stringify(view.row)} 的最小原始事实支持`;
+  card.append(title);
+  if (!view.present) {
+    card.append(textNode('small', '该元组在封闭结果中缺席，没有支持。'));
+    container.replaceChildren(card);
+    return;
+  }
+  card.append(textNode('small',
+    view.complete ? `已查全：共 ${view.supports.length} 种按包含关系最小的支持`
+                  : `支持额度 ${view.limit} 内未查全，已保留 ${view.supports.length} 种可复核支持`));
+  view.supports.forEach((support, index) => {
+    const facts = support.facts.map(fact => `${fact.relation} ${JSON.stringify(fact.row)}`).join('，');
+    card.append(textNode('small', `${index + 1}. ${facts}`));
+  });
+  container.replaceChildren(card);
+}

@@ -47,7 +47,7 @@
       <div id="rounds" class="rounds"></div>
     </section>
     <div class="bottom-grid">
-      <section class="panel"><header><h2>运行对照</h2></header><div class="footer-controls"><label for="leftRun">基准</label><select id="leftRun"></select><button id="compare">对照当前关系</button></div><div id="comparison" class="comparison" aria-live="polite"></div></section>
+      <section class="panel"><header><h2>运行对照</h2></header><div class="footer-controls"><label for="leftRun">基准</label><select id="leftRun"></select><button id="compare">集合对照</button><button id="supportCompare" class="primary">支持对照</button></div><div class="footer-controls"><label for="sharedLimit">共有行额度</label><input id="sharedLimit" type="number" min="1" max="300" value="20"><label for="supportLimit">支持额度</label><input id="supportLimit" type="number" min="1" max="200" value="24"></div><div id="comparison" class="comparison" aria-live="polite"></div></section>
       <section class="panel"><header><h2>复算凭证</h2></header><div class="footer-controls"><button id="receipt">导出当前凭证</button><label class="file">导入并复算<input id="replayFile" type="file" accept=".json,application/json"></label></div></section>
     </div>
   </main>

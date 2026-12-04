@@ -33,5 +33,5 @@ def serialize(program):
                       for name, relation in program.relations.items()],
         'rules': [{'id': rule.name, 'head': atom_document(rule.head),
                    'body': [atom_document(atom) for atom in rule.body]} for rule in program.rules],
-        'facts': {name: sorted(rows) for name, rows in program.facts.items()},
+        'facts': {name: [list(row) for row in sorted(rows)] for name, rows in program.facts.items()},
     }

@@ -6,7 +6,7 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from examples.labs import propagation
+from examples.labs import propagation, support_survey
 from yunstep.httpd import server
 
 
@@ -154,8 +154,53 @@ def replay(desk):
     return {'independent_result_hash': check['result_hash']}
 
 
+def survey_runs(desk):
+    before = desk.call('execute', document=support_survey())
+    changes = [{'op': 'add', 'relation': 'block_a', 'row': ['b']},
+               {'op': 'remove', 'relation': 'block_b', 'row': ['c']}]
+    after = desk.call('patch', run=before['run'], changes=changes)
+    return before, after, changes
+
+
+def supports(desk):
+    run = desk.execute()['run']
+    target = {'run': run, 'relation': 'emits', 'row': ['ridge', 'sync']}
+    view = desk.call('supports', **target)
+    small = desk.call('supports', **target, support_limit=1)
+    assert view['present'] and view['complete'] and len(view['supports']) == 2
+    assert not small['complete'] and small['omitted'] == 1 and len(small['supports']) == 1
+    absent = desk.call('supports', run=run, relation='emits', row=['cold', 'sync'])
+    assert not absent['present'] and absent['supports'] == []
+    desk.expect('invalid_input', 'supports', **target, support_limit=0)
+    return {'complete_supports': len(view['supports']), 'limited_omitted': small['omitted']}
+
+
+def support_compare(desk):
+    before, after, changes = survey_runs(desk)
+    data = {'left': before['run'], 'right': after['run'], 'relation': 'picked'}
+    diff = desk.call('support_compare', **data)
+    changed = next(item for item in diff['rows'] if item['row'] == ['x'])
+    first_before = desk.call('proof', run=before['run'], relation='picked', row=['x'])['nodes'][0]
+    first_after = desk.call('proof', run=after['run'], relation='picked', row=['x'])['nodes'][0]
+    assert first_before['rule'] == first_after['rule'] == 'pick_via_a'
+    assert changed['status'] == 'changed' and len(changed['lost']) == 1 and not changed['gained']
+    order = desk.call('support_compare', left=before['run'], right=after['run'], relation='chain')
+    target = next(item for item in order['rows'] if item['row'] == ['q'])
+    witness_before = desk.call('proof', run=before['run'], relation='chain', row=['q'])['nodes'][0]
+    witness_after = desk.call('proof', run=after['run'], relation='chain', row=['q'])['nodes'][0]
+    assert witness_before['round'] != witness_after['round']
+    assert target['status'] == 'equal' and not target['gained'] and not target['lost']
+    limited = desk.call('support_compare', **data, maximum=1)
+    assert limited['examined_count'] == 1 and limited['unexamined_count'] == 2
+    no_root = desk.call('supports', run=before['run'], relation='loop', row=['m', 'z'])
+    assert not no_root['present'] and no_root['supports'] == []
+    return {'lost_support': changed['lost'], 'round_changed_but_equal': target['row'],
+            'unexamined': limited['unexamined_count']}
+
+
 WORKFLOWS = {'compile': compile_input, 'plan': plan_strata, 'execute': execute, 'relation': relation,
              'proof': proof, 'probe': probe, 'patch': patch, 'compare': compare,
+             'supports': supports, 'support_compare': support_compare,
              'receipt': receipt, 'replay': replay}
 
 

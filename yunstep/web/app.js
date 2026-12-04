@@ -1,4 +1,4 @@
-import { element, options, renderComparison, renderPlan, renderRows, renderRun } from './render.js';
+import { element, options, renderComparison, renderPlan, renderRows, renderRun, renderSupportComparison, renderSupportView } from './render.js';
 import { renderWitness } from './witness.js';
 
 const state = { runs: new Map(), run: null, offset: 0, next: null, busy: false };
@@ -129,6 +129,19 @@ bind('compare', async () => {
   const diff = await api('compare', {left: element('leftRun').value, right: current(), relation: element('relation').value});
   renderComparison(diff);
   message('对照已完成');
+});
+bind('supportCompare', async () => {
+  const diff = await api('support_compare', {
+    left: element('leftRun').value, right: current(), relation: element('relation').value,
+    maximum: Number(element('sharedLimit').value), support_limit: Number(element('supportLimit').value),
+  });
+  renderSupportComparison(diff, row => task(async () => {
+    const view = await api('supports', {run: current(), relation: element('relation').value, row,
+      support_limit: Number(element('supportLimit').value)});
+    renderSupportView(view);
+    message('已列出该行在当前运行中的最小支持');
+  }));
+  message('支持对照已完成 · 未查全行与已证实行分开');
 });
 bind('receipt', async () => {
   const receipt = await api('receipt', {run: current()});
