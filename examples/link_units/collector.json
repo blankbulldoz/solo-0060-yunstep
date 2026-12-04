@@ -1,0 +1,67 @@
+{
+  "format": "yunstep-unit:v1",
+  "unit": "collector",
+  "maintainer": {
+    "id": "collect_team",
+    "name": "采集维护方",
+    "contact": "collect-team@yunstep.local"
+  },
+  "description": "采集侧规则单元：把原始遥测链路与上报链路归一到公开有序签名 link(src,dst)；link 由本单元声明，并明确许可 reachability 单元贡献规则。",
+  "relations": [
+    {
+      "name": "node",
+      "role": "input",
+      "columns": [
+        {"name": "device", "type": "text"}
+      ]
+    },
+    {
+      "name": "raw_link",
+      "role": "input",
+      "columns": [
+        {"name": "src", "type": "text"},
+        {"name": "dst", "type": "text"}
+      ]
+    },
+    {
+      "name": "reported_link",
+      "role": "input",
+      "columns": [
+        {"name": "src", "type": "text"},
+        {"name": "dst", "type": "text"}
+      ]
+    },
+    {
+      "name": "link",
+      "role": "derived",
+      "visibility": "public",
+      "public_name": "link",
+      "contributors": ["reachability"],
+      "columns": [
+        {"name": "src", "type": "text"},
+        {"name": "dst", "type": "text"}
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "collect_direct",
+      "head": {"relation": "link", "terms": ["?src", "?dst"]},
+      "body": [
+        {"relation": "raw_link", "terms": ["?src", "?dst"]}
+      ]
+    },
+    {
+      "id": "collect_reported",
+      "head": {"relation": "link", "terms": ["?src", "?dst"]},
+      "body": [
+        {"relation": "reported_link", "terms": ["?src", "?dst"]}
+      ]
+    }
+  ],
+  "facts": {
+    "node": [["n0"], ["n1"], ["n2"], ["n3"], ["n4"]],
+    "raw_link": [["n0", "n1"], ["n1", "n2"], ["n2", "n3"]],
+    "reported_link": [["n3", "n4"]]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "yunstep-unit:v1",
+  "unit": "reachability",
+  "maintainer": {
+    "id": "reach_team",
+    "name": "可达性维护方",
+    "contact": "reach-team@yunstep.local"
+  },
+  "description": "换规则变体：仅把正递归贡献 extend_path 换为带负体的 extend_blocked；与既有 blocked_index 合流后形成 link -(not)-> blocked -> link 负环。",
+  "imports": [
+    {
+      "name": "link",
+      "from": "collector",
+      "columns": [
+        {"name": "src", "type": "text"},
+        {"name": "dst", "type": "text"}
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "node",
+      "role": "input",
+      "columns": [
+        {"name": "label", "type": "text"}
+      ]
+    },
+    {
+      "name": "seed",
+      "role": "input",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "reachable",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "stale",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "blocked",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "reach_seed",
+      "head": {"relation": "reachable", "terms": ["?n"]},
+      "body": [
+        {"relation": "seed", "terms": ["?n"]}
+      ]
+    },
+    {
+      "id": "reach_step",
+      "head": {"relation": "reachable", "terms": ["?m"]},
+      "body": [
+        {"relation": "link", "terms": ["?n", "?m"]},
+        {"relation": "reachable", "terms": ["?n"]}
+      ]
+    },
+    {
+      "id": "extend_blocked",
+      "head": {"relation": "link", "terms": ["?s", "?t"]},
+      "body": [
+        {"relation": "link", "terms": ["?s", "?m"]},
+        {"relation": "link", "terms": ["?m", "?t"]},
+        {"relation": "blocked", "terms": ["?t"], "not": true}
+      ]
+    },
+    {
+      "id": "stale_mark",
+      "head": {"relation": "stale", "terms": ["?n"]},
+      "body": [
+        {"relation": "node", "terms": ["?n"]},
+        {"relation": "reachable", "terms": ["?n"], "not": true}
+      ]
+    },
+    {
+      "id": "blocked_index",
+      "head": {"relation": "blocked", "terms": ["?n"]},
+      "body": [
+        {"relation": "link", "terms": ["?n", "?x"]}
+      ]
+    }
+  ],
+  "facts": {
+    "node": [["n0"], ["n1"], ["n2"], ["n3"], ["n4"], ["n5"]],
+    "seed": [["n0"]]
+  }
+}

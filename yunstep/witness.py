@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from .contracts import Row
+from .contracts import Row, RuleOrigin
 
 
 @dataclass(frozen=True)
@@ -16,3 +16,4 @@ class Witness:
     round: int
     positive: tuple[Reference, ...]
     absent: tuple[Reference, ...]
+    origin: RuleOrigin | None = None

@@ -1,0 +1,319 @@
+{
+  "facts": {
+    "collector__node": [
+      [
+        "n0"
+      ],
+      [
+        "n1"
+      ],
+      [
+        "n2"
+      ],
+      [
+        "n3"
+      ],
+      [
+        "n4"
+      ]
+    ],
+    "collector__raw_link": [
+      [
+        "n0",
+        "n1"
+      ],
+      [
+        "n1",
+        "n2"
+      ],
+      [
+        "n2",
+        "n3"
+      ]
+    ],
+    "collector__reported_link": [
+      [
+        "n3",
+        "n4"
+      ]
+    ],
+    "reachability__node": [
+      [
+        "n0"
+      ],
+      [
+        "n1"
+      ],
+      [
+        "n2"
+      ],
+      [
+        "n3"
+      ],
+      [
+        "n4"
+      ],
+      [
+        "n5"
+      ]
+    ],
+    "reachability__seed": [
+      [
+        "n0"
+      ]
+    ]
+  },
+  "relations": [
+    {
+      "columns": [
+        {
+          "name": "device",
+          "type": "text"
+        }
+      ],
+      "name": "collector__node",
+      "role": "input"
+    },
+    {
+      "columns": [
+        {
+          "name": "src",
+          "type": "text"
+        },
+        {
+          "name": "dst",
+          "type": "text"
+        }
+      ],
+      "name": "collector__raw_link",
+      "role": "input"
+    },
+    {
+      "columns": [
+        {
+          "name": "src",
+          "type": "text"
+        },
+        {
+          "name": "dst",
+          "type": "text"
+        }
+      ],
+      "name": "collector__reported_link",
+      "role": "input"
+    },
+    {
+      "columns": [
+        {
+          "name": "src",
+          "type": "text"
+        },
+        {
+          "name": "dst",
+          "type": "text"
+        }
+      ],
+      "name": "link",
+      "role": "derived"
+    },
+    {
+      "columns": [
+        {
+          "name": "node",
+          "type": "text"
+        }
+      ],
+      "name": "reachability__blocked",
+      "role": "derived"
+    },
+    {
+      "columns": [
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "name": "reachability__node",
+      "role": "input"
+    },
+    {
+      "columns": [
+        {
+          "name": "node",
+          "type": "text"
+        }
+      ],
+      "name": "reachability__reachable",
+      "role": "derived"
+    },
+    {
+      "columns": [
+        {
+          "name": "node",
+          "type": "text"
+        }
+      ],
+      "name": "reachability__seed",
+      "role": "input"
+    },
+    {
+      "columns": [
+        {
+          "name": "node",
+          "type": "text"
+        }
+      ],
+      "name": "reachability__stale",
+      "role": "derived"
+    }
+  ],
+  "rules": [
+    {
+      "body": [
+        {
+          "relation": "collector__raw_link",
+          "terms": [
+            "?src",
+            "?dst"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "link",
+        "terms": [
+          "?src",
+          "?dst"
+        ]
+      },
+      "id": "collector__collect_direct"
+    },
+    {
+      "body": [
+        {
+          "relation": "collector__reported_link",
+          "terms": [
+            "?src",
+            "?dst"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "link",
+        "terms": [
+          "?src",
+          "?dst"
+        ]
+      },
+      "id": "collector__collect_reported"
+    },
+    {
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?n",
+            "?x"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "reachability__blocked",
+        "terms": [
+          "?n"
+        ]
+      },
+      "id": "reachability__blocked_index"
+    },
+    {
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?s",
+            "?m"
+          ]
+        },
+        {
+          "relation": "link",
+          "terms": [
+            "?m",
+            "?t"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "link",
+        "terms": [
+          "?s",
+          "?t"
+        ]
+      },
+      "id": "reachability__extend_path"
+    },
+    {
+      "body": [
+        {
+          "relation": "reachability__seed",
+          "terms": [
+            "?n"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "reachability__reachable",
+        "terms": [
+          "?n"
+        ]
+      },
+      "id": "reachability__reach_seed"
+    },
+    {
+      "body": [
+        {
+          "relation": "link",
+          "terms": [
+            "?n",
+            "?m"
+          ]
+        },
+        {
+          "relation": "reachability__reachable",
+          "terms": [
+            "?n"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "reachability__reachable",
+        "terms": [
+          "?m"
+        ]
+      },
+      "id": "reachability__reach_step"
+    },
+    {
+      "body": [
+        {
+          "relation": "reachability__node",
+          "terms": [
+            "?n"
+          ]
+        },
+        {
+          "not": true,
+          "relation": "reachability__reachable",
+          "terms": [
+            "?n"
+          ]
+        }
+      ],
+      "head": {
+        "relation": "reachability__stale",
+        "terms": [
+          "?n"
+        ]
+      },
+      "id": "reachability__stale_mark"
+    }
+  ]
+}

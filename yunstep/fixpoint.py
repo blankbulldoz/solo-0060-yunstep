@@ -37,7 +37,8 @@ def evaluate(plan, limit=DEFAULT_LIMIT):
                         continue
                     if count + len(delta) >= MAX_MODEL_ROWS:
                         raise Problem('model_limit', '推导关系超过模型行数上限', name)
-                    delta[name, row] = Witness(rule.name, stage.index, index, positive, absent)
+                    delta[name, row] = Witness(rule.name, stage.index, index, positive, absent,
+                                               rule.origin)
             additions = {}
             for (name, row), witness in delta.items():
                 rows[name].add(row)

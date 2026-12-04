@@ -129,6 +129,29 @@
         "yunstep/web/witness.js",
         "yunstep/web/style.css"
       ]
+    },
+    {
+      "id": "linking",
+      "name": "规则单元链接",
+      "responsibility": "多单元单边合约检查、公开有序字段签名核对、贡献许可、私有名空间合并、组合负环定位与跨方来源追踪",
+      "consumers": "两个独立维护方、链接工作台示例与 HTTP 链接动作",
+      "paths": [
+        "yunstep/units.py",
+        "yunstep/linking.py",
+        "yunstep/sourcemap.py",
+        "yunstep/provenance.py",
+        "yunstep/linkcli.py",
+        "examples/link_walk.py",
+        "examples/link_units/collector.json",
+        "examples/link_units/reachability.json",
+        "examples/link_units/reachability_cycle.json",
+        "examples/link_units/reachability_bad_order.json",
+        "examples/link_units/link_good.json",
+        "examples/link_units/link_cycle.json",
+        "examples/link_units/link_bad_order.json",
+        "examples/link_units/link_good_flat.single.json",
+        "tests/test_linking.py"
+      ]
     }
   ],
   "workflows": [
@@ -328,6 +351,45 @@
       "success": "新实例得到相同结果摘要",
       "failure": "输入篡改、结果篡改均拒绝登记",
       "verification": "python3 -m examples.desk_walk replay"
+    },
+    {
+      "id": "link-contracts",
+      "name": "分别核验两边单元合约",
+      "entry": "python3 -m yunstep.linkcli contract examples/link_units/collector.json",
+      "module_ids": [
+        "document",
+        "linking"
+      ],
+      "steps": [
+        "解析单元封包与维护方身份",
+        "核验声明、导入签名、规则变量与事实",
+        "输出带文件行列的合约报告"
+      ],
+      "success": "采集与可达性两个单元各自独立通过",
+      "failure": "单元自身语法或类型错误给出单元内位置",
+      "verification": "python3 -m examples.link_walk contracts"
+    },
+    {
+      "id": "link-compose",
+      "name": "链接多单元并全局收敛",
+      "entry": "POST /api/yunstep/link-execute",
+      "module_ids": [
+        "linking",
+        "planner",
+        "rounds",
+        "observation",
+        "http"
+      ],
+      "steps": [
+        "核对公开有序字段签名与贡献许可",
+        "按单元命名空间合并关系与规则并保留来源",
+        "编译带符号依赖并逐层求值",
+        "在计划与见证中回带原始规则和字段位置",
+        "用等价平铺单文档核对指纹与真值"
+      ],
+      "success": "跨单元正递归收敛出公开关系闭包，链接与平铺结果指纹一致",
+      "failure": "字段次序不合定位到导入列；换规则后的组合负环定位到被更换规则",
+      "verification": "python3 -m examples.link_walk all"
     }
   ],
   "complexity": {

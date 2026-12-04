@@ -1,4 +1,5 @@
 from .errors import Problem
+from .provenance import origin_dict
 from .validation import invalid, row
 
 
@@ -35,4 +36,5 @@ def probe(model, relation, value):
     key = inspected_row(model, relation, value)
     witness = model.witnesses[relation].get(key)
     return {'relation': relation, 'row': key, 'present': key in model.rows[relation],
-            'stratum': model.plan.levels[relation], 'round': witness.round if witness else None}
+            'stratum': model.plan.levels[relation], 'round': witness.round if witness else None,
+            'origin': origin_dict(witness.origin) if witness is not None else None}

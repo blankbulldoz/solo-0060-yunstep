@@ -49,6 +49,18 @@
     {
       "workflow_id": "replay",
       "command": "python3 -m examples.desk_walk replay"
+    },
+    {
+      "workflow_id": "link-contracts",
+      "command": "python3 -m examples.link_walk contracts"
+    },
+    {
+      "workflow_id": "link-compose",
+      "command": "python3 -m examples.link_walk all"
+    },
+    {
+      "workflow_id": "link-tests",
+      "command": "python3 -m unittest tests.test_linking"
     }
   ]
 }

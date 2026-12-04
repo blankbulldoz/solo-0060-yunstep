@@ -1,0 +1,10 @@
+{
+  "format": "yunstep-link:v1",
+  "id": "telemetry-reach-bad-order",
+  "name": "导入字段次序不合",
+  "description": "可达性单元以 dst,src 的次序导入公开签名 link(src,dst)；链接核对在 imports[0].columns[0] 给出单独定位，并回指声明方字段位置。",
+  "units": [
+    {"path": "collector.json"},
+    {"path": "reachability_bad_order.json"}
+  ]
+}

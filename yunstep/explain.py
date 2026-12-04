@@ -1,6 +1,7 @@
 from collections import deque
 
 from .errors import Problem
+from .provenance import origin_dict, trace_dict
 from .results import inspected_row
 from .validation import invalid
 from .witness import Reference
@@ -20,8 +21,10 @@ def explain(model, relation, value, limit=60):
     while pending:
         ref = pending.popleft()
         witness = model.witnesses[ref.relation].get(ref.row)
+        relation = model.plan.program.relations.get(ref.relation)
         node = {'id': ids[ref], 'relation': ref.relation, 'row': ref.row,
-                'stratum': model.plan.levels[ref.relation], 'kind': 'rule' if witness else 'fact'}
+                'stratum': model.plan.levels[ref.relation], 'kind': 'rule' if witness else 'fact',
+                'relation_origin': trace_dict(relation.trace) if relation is not None else None}
         if witness:
             links = []
             for child in witness.positive:
@@ -30,9 +33,17 @@ def explain(model, relation, value, limit=60):
                     pending.append(child)
                 if child not in ids:
                     omitted.add(child)
-                links.append({'node': ids.get(child), 'relation': child.relation, 'row': child.row})
-            node.update({'rule': witness.rule, 'round': witness.round, 'supports': links,
+                child_relation = model.plan.program.relations.get(child.relation)
+                links.append({'node': ids.get(child), 'relation': child.relation, 'row': child.row,
+                              'relation_origin': trace_dict(child_relation.trace)
+                              if child_relation is not None else None})
+            node.update({'rule': witness.rule, 'round': witness.round,
+                         'origin': origin_dict(witness.origin), 'supports': links,
                          'absent': [{'relation': item.relation, 'row': item.row,
-                                     'stratum': model.plan.levels[item.relation]} for item in witness.absent]})
+                                     'stratum': model.plan.levels[item.relation],
+                                     'relation_origin': trace_dict(
+                                         model.plan.program.relations[item.relation].trace)
+                                     if item.relation in model.plan.program.relations
+                                     else None} for item in witness.absent]})
         nodes.append(node)
     return {'root': 0, 'nodes': nodes, 'truncated': bool(omitted), 'omitted': len(omitted)}

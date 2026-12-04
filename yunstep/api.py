@@ -21,6 +21,11 @@ class Api:
             'compare': (self._compare, ('left', 'right', 'relation'), ('maximum',)),
             'receipt': (self._receipt, ('run',), ()),
             'replay': (self._replay, ('receipt',), ('limit',)),
+            'unit-check': (self._unit_check, ('unit',), ()),
+            'link-check': (self._link_check, ('manifest',), ()),
+            'link-plan': (self._link_plan, ('manifest',), ()),
+            'link-execute': (self._link_execute, ('manifest',), ('limit',)),
+            'link-scenario': (self._link_scenario, ('scenario',), ('limit',)),
         }
 
     def invoke(self, action, data):
@@ -61,6 +66,21 @@ class Api:
 
     def _replay(self, data):
         return self.desk.recover(data['receipt'], data.get('limit', DEFAULT_LIMIT))
+
+    def _unit_check(self, data):
+        return self.desk.unit_check(data['unit'])
+
+    def _link_check(self, data):
+        return self.desk.link_check(data['manifest'])
+
+    def _link_plan(self, data):
+        return self.desk.link_plan(data['manifest'])
+
+    def _link_execute(self, data):
+        return self.desk.link_execute(data['manifest'], data.get('limit', DEFAULT_LIMIT))
+
+    def _link_scenario(self, data):
+        return self.desk.link_scenario(data['scenario'], data.get('limit', DEFAULT_LIMIT))
 
 
 def identifier_or_run(value):

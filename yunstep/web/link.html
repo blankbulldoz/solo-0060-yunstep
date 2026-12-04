@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蕴阶 · 多单元链接工作台</title>
+  <link rel="stylesheet" href="/yunstep/style.css">
+  <style>
+    .navlink{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:.46rem .66rem;font-size:.79rem;min-height:34px;text-decoration:none;color:inherit}
+    .navlink:hover{border-color:var(--accent);color:var(--accent)}
+    .link-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.25fr) minmax(280px,1fr);gap:13px;align-items:start}
+    .link-report{font:12px/1.65 var(--mono);overflow-wrap:anywhere}
+    .link-report h3{font-size:.8rem;margin:10px 0 4px;color:var(--strong)}
+    .origin-chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 7px;border:1px solid var(--line);border-radius:10px;background:#eef1e8;font:11px var(--mono);cursor:default}
+    .origin-chip.collector{border-color:#9db8ac;background:#e4efe9}
+    .origin-chip.reachability{border-color:#c9a79b;background:#f6e8e2}
+    .error-card{border-left:4px solid var(--accent);background:#fbeee9;border:1px solid #e3c3b8;border-radius:5px;padding:10px 12px;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+    .error-card h3{color:var(--accent);font-size:.86rem;margin-bottom:6px}
+    .error-card details{border-top:0;padding:4px 0}
+    .scenario-bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+    .scenario-bar button{font-size:.78rem}
+    .scenario-bar button.primary{background:var(--strong);border-color:var(--strong);color:#f5f2e8}
+    .scenario-bar button.primary:hover{background:#122628;color:#fff}
+    #linkStatus{padding:8px 12px;font-size:.78rem;color:var(--muted)}
+    .link-table-scroll{overflow:auto;max-height:300px}
+    .proof-node .origin-line{font-size:.7rem;color:#3f6b5e;margin-top:3px}
+    @media(max-width:1100px){.link-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="module" src="/yunstep/link.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark"><span class="sigil" aria-hidden="true">∴</span><div><strong>蕴阶</strong><span>多单元链接工作台</span></div></div>
+    <div class="command">
+      <a class="navlink" href="/">← 单文档工作台</a>
+      <button id="checkContracts">分别检查两边合约</button>
+      <button id="runGood" class="primary">链接执行 · 跨单元正递归</button>
+      <button id="runCycle">换规则 · 负环变体</button>
+      <button id="runOrder">字段次序 · 错位导入</button>
+    </div>
+  </header>
+  <main>
+    <div class="work-title"><div><h1>规则单元链接检查台</h1></div><p id="linkStatus" role="status" aria-live="polite">选择一个场景开始：两个维护方的单元位于 examples/link_units/</p></div>
+    <section class="readings" aria-label="链接概况">
+      <div><span>链接单元</span><strong id="unitCount">—</strong></div>
+      <div><span>公开关系</span><strong id="publicCount">—</strong></div>
+      <div><span>合并规则</span><strong id="ruleCount">—</strong></div>
+      <div><span>结果指纹</span><strong class="digest" id="linkDigest">—</strong></div>
+    </section>
+    <div id="errorSlot"></div>
+    <div class="link-grid">
+      <section class="panel">
+        <header><h2>链接报告 · 两边合约</h2><span class="minor" id="reportLabel">等待载入</span></header>
+        <div class="scenario-bar">
+          <label class="file">载入清单 JSON<input id="manifestFile" type="file" accept=".json,application/json"></label>
+          <button id="runEditor">执行编辑器中的链接</button>
+        </div>
+        <details style="border-top:1px solid var(--line)"><summary>链接清单 JSON（可编辑）</summary>
+          <textarea id="manifestEditor" class="document" style="height:220px" spellcheck="false"></textarea>
+        </details>
+        <div id="linkReport" class="link-report" style="padding:10px 12px"><p class="empty">点击上方按钮，分别核验采集方与可达性方的单元合约，或直接运行好链接。</p></div>
+      </section>
+      <section class="panel">
+        <header><h2>计划层与关系结果</h2><select id="linkRelation" aria-label="观察关系"></select></header>
+        <div id="linkStrata" class="strata" style="padding:8px 10px;border-bottom:1px solid var(--line);min-height:43px"></div>
+        <div class="picker"><span id="linkTotal"></span></div>
+        <div class="link-table-scroll"><table id="linkRows" aria-label="链接关系元组"></table></div>
+        <details open style="border-top:1px solid var(--line)"><summary>依赖边</summary><ul id="linkEdges" class="edges"></ul></details>
+      </section>
+      <section class="panel evidence">
+        <header><h2>见证 · 来源定位</h2><span class="minor" id="linkProofLabel">点选结果行</span></header>
+        <div id="linkProof" class="proof" style="height:520px"><p class="empty">运行好链接后，点击结果行查看见证；每个规则节点会标出维护方、原始规则 ID 与文件位置。</p></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

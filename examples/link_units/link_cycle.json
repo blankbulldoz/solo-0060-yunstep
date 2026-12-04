@@ -1,0 +1,10 @@
+{
+  "format": "yunstep-link:v1",
+  "id": "telemetry-reach-negative-cycle",
+  "name": "换规则后的组合负环",
+  "description": "把可达性单元的 extend_path 换成 extend_blocked 后重新链接；合并图出现 link -(not)-> reachability/blocked -> link 负环，编译拒绝并定位到被更换的规则。",
+  "units": [
+    {"path": "collector.json"},
+    {"path": "reachability_cycle.json"}
+  ]
+}

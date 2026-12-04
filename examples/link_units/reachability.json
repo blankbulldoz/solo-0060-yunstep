@@ -1,0 +1,101 @@
+{
+  "format": "yunstep-unit:v1",
+  "unit": "reachability",
+  "maintainer": {
+    "id": "reach_team",
+    "name": "可达性维护方",
+    "contact": "reach-team@yunstep.local"
+  },
+  "description": "可达性侧规则单元：按公开有序签名导入 link；向同一公开关系贡献跨单元正递归闭包 extend_path，并维护私有可达集、缺席判定与阻塞索引。",
+  "imports": [
+    {
+      "name": "link",
+      "from": "collector",
+      "columns": [
+        {"name": "src", "type": "text"},
+        {"name": "dst", "type": "text"}
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "node",
+      "role": "input",
+      "columns": [
+        {"name": "label", "type": "text"}
+      ]
+    },
+    {
+      "name": "seed",
+      "role": "input",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "reachable",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "stale",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    },
+    {
+      "name": "blocked",
+      "role": "derived",
+      "columns": [
+        {"name": "node", "type": "text"}
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "reach_seed",
+      "head": {"relation": "reachable", "terms": ["?n"]},
+      "body": [
+        {"relation": "seed", "terms": ["?n"]}
+      ]
+    },
+    {
+      "id": "reach_step",
+      "head": {"relation": "reachable", "terms": ["?m"]},
+      "body": [
+        {"relation": "link", "terms": ["?n", "?m"]},
+        {"relation": "reachable", "terms": ["?n"]}
+      ]
+    },
+    {
+      "id": "extend_path",
+      "head": {"relation": "link", "terms": ["?s", "?t"]},
+      "body": [
+        {"relation": "link", "terms": ["?s", "?m"]},
+        {"relation": "link", "terms": ["?m", "?t"]}
+      ]
+    },
+    {
+      "id": "stale_mark",
+      "head": {"relation": "stale", "terms": ["?n"]},
+      "body": [
+        {"relation": "node", "terms": ["?n"]},
+        {"relation": "reachable", "terms": ["?n"], "not": true}
+      ]
+    },
+    {
+      "id": "blocked_index",
+      "head": {"relation": "blocked", "terms": ["?n"]},
+      "body": [
+        {"relation": "link", "terms": ["?n", "?x"]}
+      ]
+    }
+  ],
+  "facts": {
+    "node": [["n0"], ["n1"], ["n2"], ["n3"], ["n4"], ["n5"]],
+    "seed": [["n0"]]
+  }
+}

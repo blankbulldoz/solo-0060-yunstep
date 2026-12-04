@@ -1,0 +1,10 @@
+{
+  "format": "yunstep-link:v1",
+  "id": "telemetry-reach-good",
+  "name": "采集链路 × 可达性闭包（跨单元正递归）",
+  "description": "采集方与可达性方各自提交规则单元；collector 声明公开有序签名 link(src,dst) 并许可 reachability 贡献；collect_direct/collect_reported 与 extend_path 合并后全局收敛。",
+  "units": [
+    {"path": "collector.json"},
+    {"path": "reachability.json"}
+  ]
+}
