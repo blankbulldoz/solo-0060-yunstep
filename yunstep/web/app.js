@@ -120,10 +120,18 @@ bind('plan', async () => {
 bind('previous', () => fillRows(Math.max(0, state.offset - size)));
 bind('next', () => state.next === null ? null : fillRows(state.next));
 bind('patch', async () => {
-  const run = await api('patch', {run: current(), changes: readEditor('changes'), limit: limit()});
-  const receipt = await api('receipt', {run: run.run});
-  writeDocument(receipt.document);
-  await display(run, '原始事实已变更 · 基准运行仍可查看');
+  try {
+    const run = await api('patch', {run: current(), changes: readEditor('changes'), limit: limit()});
+    const receipt = await api('receipt', {run: run.run});
+    writeDocument(receipt.document);
+    const reused = run.reused?.mode === 'revised'
+      ? ` · 计费 ${run.work.toLocaleString('zh-CN')}，复用 ${run.reused.reused_rows} 行旧结果`
+      : '';
+    await display(run, `局部修订完成 · 旧运行仍可查看${reused}`);
+  }
+  catch (error) {
+    message(`${error.message} · 未发布部分结果，旧运行仍可在上方切换查看`, true);
+  }
 });
 bind('compare', async () => {
   const diff = await api('compare', {left: element('leftRun').value, right: current(), relation: element('relation').value});

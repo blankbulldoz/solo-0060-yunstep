@@ -23,7 +23,18 @@ python3 -m examples.labs chain --width 24 > /tmp/yunstep-chain.json
 python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 ```
 
-`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
+`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同，`revision` 输出含高代价独立分量的局部修订示例。独立测试套件延后。
+
+## 局部修订与复用
+
+修改已保存运行的原始事实时，工作台先做影响分析：沿依赖边反向求出可能被改动的派生关系闭包及其所在层，只重算这些层，其余层整层复用旧运行的元组与首次见证，且复用层不产生候选检查、不计费。受影响层仍走与从头执行完全相同的轮次屏障循环，因此修订成功时，关系结果、每轮统计和首次见证都能与高额度从头执行逐项核对，结果指纹一致。预算在发布前耗尽会直接拒绝，不发布部分模型，旧运行保持可查看。
+
+```bash
+python3 -m examples.revision_walk
+python3 -m examples.labs revision --width 1200 > /tmp/yunstep-revision.json
+```
+
+`revision_walk` 通过实际 HTTP 走查三批变化：撤去仍有替代根支撑的根、撤去让正循环启动的最后一个根、撤去低层否定事实使否定结果翻转。输入另含一片只读 `bulk_*` 关系、代价高昂且不受三批变化影响的分量：在 1,200,000 次候选检查额度下，每批修订以约 136–584 次计费完成（昂贵层 1,202 行与见证整层复用），而同一额度从头执行必然耗尽预算；高额度（2,000,000）从头执行的关系结果、首轮与首次见证会与成功修订逐项核对。`patch` 返回 `billed_work`、`baseline_work` 和 `reused`（模式、受影响层、复用层、复用行数与见证数），界面顶部据此显示实际计费与复用情况。
 
 ## HTTP 入口
 
@@ -36,7 +47,7 @@ python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 | `relation` | `run`, `relation`，可选 `offset`, `size` | 有序结果页与下一页位置 |
 | `probe` | `run`, `relation`, `row` | 已封闭模型中的成立状态及派生轮次 |
 | `proof` | `run`, `relation`, `row`，可选 `nodes` | 一条首次见证所形成的图和省略计数 |
-| `patch` | `run`, `changes`，可选 `limit` | 从旧运行的原始事实形成的新运行 |
+| `patch` | `run`, `changes`，可选 `limit` | 从旧运行的原始事实形成的新运行；局部修订时附 `billed_work`、`baseline_work` 与 `reused` 复用报告 |
 | `compare` | `left`, `right`, `relation`，可选 `maximum` | 对照关系的新增、撤去、共有及截断信息 |
 | `receipt` | `run` | 含输入与指纹的 `yunstep-receipt:v1` 凭证 |
 | `replay` | `receipt`，可选 `limit` | 独立复算成功后登记的新运行 |

@@ -24,6 +24,7 @@ export function renderRun(run) {
   element('workCount').textContent = run.work.toLocaleString('zh-CN');
   element('digest').textContent = run.result_hash;
   element('digest').title = run.result_hash;
+  renderReuse(run);
   const high = Math.max(1, ...run.rounds.map(round => round.work));
   element('roundLabel').textContent = `${run.rounds.length} 轮 · 每层最后一轮无新增`;
   element('rounds').replaceChildren(...run.rounds.map(round => {
@@ -34,6 +35,24 @@ export function renderRun(run) {
     item.append(textNode('b', `${round.stratum}/${round.round}`), textNode('small', `+${total} 行`));
     return item;
   }));
+}
+
+export function renderReuse(run) {
+  const badge = element('reuseBadge');
+  const reuse = run.reused;
+  if (!reuse || reuse.mode === 'full') {
+    badge.hidden = true;
+    return;
+  }
+  badge.hidden = false;
+  badge.classList.toggle('revised', reuse.mode === 'revised');
+  element('reuseMode').textContent = '局部修订 · 已复用旧结果';
+  const baseline = Number.isFinite(run.baseline_work)
+    ? ` · 基线从头约 ${run.baseline_work.toLocaleString('zh-CN')}` : '';
+  element('reuseDetail').textContent =
+    `实际计费 ${run.billed_work.toLocaleString('zh-CN')} 次候选检查${baseline} · `
+    + `复用第 ${reuse.reused_strata.join('、') || '无'} 层，`
+    + `${reuse.reused_rows} 行 / ${reuse.reused_witnesses} 条见证未重算`;
 }
 
 export function options(select, entries, value) {

@@ -16,7 +16,19 @@ def summary(model):
     return {'relations': [{'name': name, 'role': relation.role, 'count': len(model.rows[name]),
                            'stratum': model.plan.levels[name]}
                           for name, relation in model.plan.program.relations.items()],
-            'rounds': model.rounds, 'work': model.work, 'limit': model.limit}
+            'rounds': model.rounds, 'work': model.work, 'limit': model.limit,
+            'billed_work': model.work, 'reused': reuse_summary(model.reuse)}
+
+
+def reuse_summary(reuse):
+    return {'mode': reuse.mode,
+            'changed_inputs': list(reuse.changed_inputs),
+            'impacted_relations': list(reuse.impacted_relations),
+            'affected_strata': list(reuse.affected_strata),
+            'reused_strata': list(reuse.reused_strata),
+            'reused_rows': reuse.reused_rows,
+            'reused_witnesses': reuse.reused_witnesses,
+            'baseline_run': reuse.baseline_run}
 
 
 def page(model, relation, offset=0, size=40):
