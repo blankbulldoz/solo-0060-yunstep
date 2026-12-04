@@ -6,7 +6,7 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from examples.labs import propagation
+from examples.labs import blocked, propagation
 from yunstep.httpd import server
 
 
@@ -95,6 +95,38 @@ def probe(desk):
     return {'found': live, 'missing': dark}
 
 
+def absence(desk):
+    run = desk.execute()['run']
+    loop = desk.call('absence', run=run, relation='emits', row=['cold', 'sync'])
+    assert loop['complete'] and loop['checks']['spent'] <= loop['checks']['limit']
+    passing, seed = loop['nodes'][0]['rules']
+    assert seed['branches'][0]['needs'] == {'relation': 'source', 'row': ['cold', 'sync'],
+                                            'stratum': 0, 'role': 'input'}
+    first = passing['branches'][0]
+    assert first['kind'] == 'missing' and first['needs']['row'] == ['dusk', 'sync']
+    child = loop['nodes'][first['node']]
+    assert any(branch['cycle'] and branch['node'] == 0
+               for rule in child['rules'] for branch in rule['branches'])
+    blocked_branch = desk.call('absence', run=run, relation='awake', row=['gorge'])
+    branch = blocked_branch['nodes'][0]['rules'][0]['branches'][0]
+    assert branch['kind'] == 'negative_block' and branch['present'][0]['relation'] == 'offline'
+    partial = desk.call('absence', run=run, relation='emits', row=['cold', 'sync'], checks=2)
+    assert not partial['complete'] and partial['checks']['spent'] == 2
+    assert all(not rule['complete'] for rule in partial['nodes'][0]['rules'])
+    desk.expect('not_absent', 'absence', run=run, relation='emits', row=['ridge', 'sync'])
+    desk.expect('invalid_input', 'absence', run=run, relation='emits', row=['cold', True])
+    sample = desk.call('execute', document=blocked())
+    reach = desk.call('absence', run=sample['run'], relation='reach', row=['gorge'])
+    hop = next(rule for rule in reach['nodes'][0]['rules'] if rule['rule'] == 'reach_hop')
+    kinds = {branch['kind'] for branch in hop['branches']}
+    assert {'negative_block', 'missing'} <= kinds and reach['complete']
+    assert any(branch.get('cycle') for node in reach['nodes'] for rule in node['rules']
+               for branch in rule['branches'])
+    return {'cycle_nodes': len(loop['nodes']), 'blocked_by': branch['present'][0]['row'],
+            'partial_after_checks': partial['checks']['spent'],
+            'branch_kinds': sorted(kinds)}
+
+
 def patched(desk):
     before = desk.execute()
     changes = [{'op': 'add', 'relation': 'offline', 'row': ['relay']}]
@@ -155,7 +187,7 @@ def replay(desk):
 
 
 WORKFLOWS = {'compile': compile_input, 'plan': plan_strata, 'execute': execute, 'relation': relation,
-             'proof': proof, 'probe': probe, 'patch': patch, 'compare': compare,
+             'proof': proof, 'probe': probe, 'absence': absence, 'patch': patch, 'compare': compare,
              'receipt': receipt, 'replay': replay}
 
 

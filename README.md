@@ -10,7 +10,7 @@
 python3 -m yunstep
 ```
 
-在浏览器打开 `http://127.0.0.1:8360`。可以用 `--port` 指定另一端口。首页自动载入合成遥测样例。中间的 `emits` 关系显示能力传播结果，选择 `ridge` 的 `sync` 行可查看递归见证，切换到 `silent` 可看到负条件的影响。在左栏应用默认的 `offline(relay)` 变更后，选择原运行作基准，再对照当前关系。导出当前凭证并将其交给另一台本机实例，可独立核对输入和结果。
+在浏览器打开 `http://127.0.0.1:8360`。可以用 `--port` 指定另一端口。首页自动载入合成遥测样例。中间的 `emits` 关系显示能力传播结果，选择 `ridge` 的 `sync` 行可查看递归见证，切换到 `silent` 可看到负条件的影响。对探针缺席的派生元组（如 `emits` 的 `["cold","sync"]`、`awake` 的 `["gorge"]`），在右栏按「解释缺席」可逐条查看候选规则为何未成立：正体绑不齐、低层负条件成立，或所需元组互相绕回而没有可成立的起点。「阻断样例」载入另一份内置输入，其中 `reach` 的 `["gorge"]` 有两条候选分支，一条被 `cut` 负条件挡住，另一条因支持链绕回 `alt`/`echo` 而无起点。在左栏应用默认的 `offline(relay)` 变更后，选择原运行作基准，再对照当前关系。导出当前凭证并将其交给另一台本机实例，可独立核对输入和结果。
 
 ## 输入与验证
 
@@ -21,9 +21,10 @@ python3 -m compileall -q yunstep examples
 python3 -m examples.desk_walk all
 python3 -m examples.labs chain --width 24 > /tmp/yunstep-chain.json
 python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
+python3 -m examples.labs blocked > /tmp/yunstep-blocked.json
 ```
 
-`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
+`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 11 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同，`blocked` 给出一个缺席元组拥有多条阻断原因不同候选分支的输入。独立测试套件延后。
 
 ## HTTP 入口
 
@@ -36,9 +37,10 @@ python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 | `relation` | `run`, `relation`，可选 `offset`, `size` | 有序结果页与下一页位置 |
 | `probe` | `run`, `relation`, `row` | 已封闭模型中的成立状态及派生轮次 |
 | `proof` | `run`, `relation`, `row`，可选 `nodes` | 一条首次见证所形成的图和省略计数 |
+| `absence` | `run`, `relation`, `row`，可选 `checks` | 缺席元组各候选分支的阻断原因、未检查标记与检查用量 |
 | `patch` | `run`, `changes`，可选 `limit` | 从旧运行的原始事实形成的新运行 |
 | `compare` | `left`, `right`, `relation`，可选 `maximum` | 对照关系的新增、撤去、共有及截断信息 |
 | `receipt` | `run` | 含输入与指纹的 `yunstep-receipt:v1` 凭证 |
 | `replay` | `receipt`，可选 `limit` | 独立复算成功后登记的新运行 |
 
-单次最多接受 4 MiB JSON。可发布运行的规范化输入限 3 MiB、原始事实 12,000 行、全模型 50,000 行、每层 600 轮。候选检查默认 800,000 次，可设置上限为 2,000,000。每个参与匹配的正候选和每个被检查的负项计一次，未收敛时不给结果指纹。浏览器表格和 API 使用同一模型。服务保留最近 8 条写入成功的运行，持久交接使用凭证。
+单次最多接受 4 MiB JSON。可发布运行的规范化输入限 3 MiB、原始事实 12,000 行、全模型 50,000 行、每层 600 轮。候选检查默认 800,000 次，可设置上限为 2,000,000。每个参与匹配的正候选和每个被检查的负项计一次，未收敛时不给结果指纹。缺席解释使用独立的检查额度，默认 4,000 次、上限 200,000 次，额度耗尽时标明未检查完的规则与分支，说明中的规则、元组和低层事实都可在原运行用探针与见证复核。浏览器表格和 API 使用同一模型。服务保留最近 8 条写入成功的运行，持久交接使用凭证。

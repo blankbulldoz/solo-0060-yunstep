@@ -8,6 +8,7 @@ ASSETS = {
     '/yunstep/render.js': ('render.js', 'text/javascript'),
     '/yunstep/witness.js': ('witness.js', 'text/javascript'),
     '/yunstep/propagation.json': ('propagation.json', 'application/json'),
+    '/yunstep/blocked.json': ('blocked.json', 'application/json'),
 }
 
 

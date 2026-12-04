@@ -9,10 +9,17 @@ def propagation():
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def blocked():
+    path = Path(__file__).resolve().parents[1] / 'yunstep/web/blocked.json'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
 def workload(kind, width=24):
-    document = propagation()
     if kind == 'propagation':
-        return document
+        return propagation()
+    if kind == 'blocked':
+        return blocked()
+    document = propagation()
     root = 'hub'
     if kind == 'fan':
         links = [[root, 'tip'], *[['dormant', f'fan{i:03}'] for i in range(width - 1)]]
@@ -26,7 +33,7 @@ def workload(kind, width=24):
 
 def main():
     parser = argparse.ArgumentParser(description='生成蕴阶完整输入文档')
-    parser.add_argument('kind', choices=('propagation', 'chain', 'fan'))
+    parser.add_argument('kind', choices=('propagation', 'blocked', 'chain', 'fan'))
     parser.add_argument('--width', type=int, choices=range(4, 81), metavar='4..80', default=24)
     args = parser.parse_args()
     print(json.dumps(workload(args.kind, args.width), ensure_ascii=False, indent=2))

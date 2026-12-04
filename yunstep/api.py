@@ -1,3 +1,4 @@
+from .absence import DEFAULT_CHECKS, explain_absence
 from .budget import DEFAULT_LIMIT
 from .differences import compare
 from .errors import Problem
@@ -17,6 +18,7 @@ class Api:
             'relation': (self._relation, ('run', 'relation'), ('offset', 'size')),
             'probe': (self._probe, ('run', 'relation', 'row'), ()),
             'proof': (self._proof, ('run', 'relation', 'row'), ('nodes',)),
+            'absence': (self._absence, ('run', 'relation', 'row'), ('checks',)),
             'patch': (self._patch, ('run', 'changes'), ('limit',)),
             'compare': (self._compare, ('left', 'right', 'relation'), ('maximum',)),
             'receipt': (self._receipt, ('run',), ()),
@@ -47,6 +49,10 @@ class Api:
 
     def _proof(self, data):
         return explain(self._run(data['run']).model, data['relation'], data['row'], data.get('nodes', 60))
+
+    def _absence(self, data):
+        return explain_absence(self._run(data['run']).model, data['relation'], data['row'],
+                               data.get('checks', DEFAULT_CHECKS))
 
     def _patch(self, data):
         return self.desk.patch(identifier_or_run(data['run']), data['changes'], data.get('limit', DEFAULT_LIMIT))

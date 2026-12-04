@@ -1,0 +1,19 @@
+{
+  "relations": [
+    {"name":"link","role":"input","columns":[{"name":"origin","type":"text"},{"name":"target","type":"text"}]},
+    {"name":"seed","role":"input","columns":[{"name":"station","type":"text"}]},
+    {"name":"cut","role":"input","columns":[{"name":"station","type":"text"}]},
+    {"name":"live","role":"derived","columns":[{"name":"station","type":"text"}]},
+    {"name":"reach","role":"derived","columns":[{"name":"station","type":"text"}]}
+  ],
+  "facts": {
+    "link":[["core","mid"],["mid","gorge"],["alt","gorge"],["alt","echo"],["echo","alt"]],
+    "seed":[["core"],["gorge"]],
+    "cut":[["gorge"]]
+  },
+  "rules": [
+    {"id":"live_station","head":{"relation":"live","terms":["?s"]},"body":[{"relation":"seed","terms":["?s"]},{"relation":"cut","terms":["?s"],"not":true}]},
+    {"id":"reach_hop","head":{"relation":"reach","terms":["?to"]},"body":[{"relation":"reach","terms":["?from"]},{"relation":"link","terms":["?from","?to"]},{"relation":"cut","terms":["?to"],"not":true}]},
+    {"id":"reach_seed","head":{"relation":"reach","terms":["?s"]},"body":[{"relation":"live","terms":["?s"]}]}
+  ]
+}

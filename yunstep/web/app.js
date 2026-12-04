@@ -1,5 +1,5 @@
 import { element, options, renderComparison, renderPlan, renderRows, renderRun } from './render.js';
-import { renderWitness } from './witness.js';
+import { renderAbsence, renderWitness } from './witness.js';
 
 const state = { runs: new Map(), run: null, offset: 0, next: null, busy: false };
 const size = 18;
@@ -102,15 +102,24 @@ async function execute() {
   await display(run, '已收敛 · 结果可核对');
 }
 
-async function preset() {
-  const response = await fetch('/yunstep/propagation.json');
-  if (!response.ok) throw new Error('无法读取内置示例');
+async function loadSample(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error('无法读取内置样例');
   writeDocument(await response.json());
   await execute();
 }
 
+const preset = () => loadSample('/yunstep/propagation.json');
+
 const bind = (id, action) => element(id).addEventListener('click', () => task(action));
 bind('sample', preset);
+bind('blocked', () => loadSample('/yunstep/blocked.json'));
+bind('absence', async () => {
+  const row = readEditor('probeInput');
+  const result = await api('absence', {...selection(), row, checks: element('checks').valueAsNumber});
+  renderAbsence(result, element('proof'), element('proofLabel'));
+  message(result.complete ? '缺席原因已检查完 · 规则与元组可在原运行复核' : '检查额度耗尽 · 未检查完的规则与分支已标明');
+});
 bind('execute', execute);
 bind('plan', async () => {
   renderPlan(await api('plan', {document: readEditor('document')}));
@@ -152,7 +161,7 @@ element('probeForm').addEventListener('submit', event => {
     const row = readEditor('probeInput');
     const result = await api('probe', {...selection(), row});
     if (result.present) await showWitness(row);
-    else clearProof('该元组在封闭结果中缺席。', '缺席');
+    else clearProof('该元组在封闭结果中缺席 · 可按“解释缺席”逐条查看规则为何未成立。', '缺席');
     message(result.present ? '探针成立' : '探针缺席');
   });
 });
