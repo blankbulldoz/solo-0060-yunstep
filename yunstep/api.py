@@ -1,4 +1,5 @@
 from .budget import DEFAULT_LIMIT
+from .batch import DEFAULT_PROOF_MATCH_CAP, DEFAULT_PROOF_NODES
 from .differences import compare
 from .errors import Problem
 from .explain import explain
@@ -14,6 +15,10 @@ class Api:
         self.entries = {
             'plan': (self._plan, ('document',), ()),
             'execute': (self._execute, ('document',), ('limit',)),
+            'batch': (self._batch, ('document', 'targets'),
+                      ('limit', 'proof_nodes', 'proof_match_cap')),
+            'batch_query': (self._batch, ('document', 'targets'),
+                            ('limit', 'proof_nodes', 'proof_match_cap')),
             'relation': (self._relation, ('run', 'relation'), ('offset', 'size')),
             'probe': (self._probe, ('run', 'relation', 'row'), ()),
             'proof': (self._proof, ('run', 'relation', 'row'), ('nodes',)),
@@ -38,6 +43,14 @@ class Api:
 
     def _execute(self, data):
         return self.desk.execute(data['document'], data.get('limit', DEFAULT_LIMIT))
+
+    def _batch(self, data):
+        return self.desk.batch(
+            data['document'], data['targets'],
+            data.get('limit', DEFAULT_LIMIT),
+            data.get('proof_nodes', DEFAULT_PROOF_NODES),
+            data.get('proof_match_cap', DEFAULT_PROOF_MATCH_CAP),
+        )
 
     def _relation(self, data):
         return page(self._run(data['run']).model, data['relation'], data.get('offset', 0), data.get('size', 40))

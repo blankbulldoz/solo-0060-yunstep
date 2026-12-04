@@ -6,6 +6,7 @@
   <title>蕴阶 · 关系推导工作台</title>
   <link rel="stylesheet" href="/yunstep/style.css">
   <script type="module" src="/yunstep/app.js"></script>
+  <script type="module" src="/yunstep/batch.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -45,6 +46,21 @@
     <section class="panel timeline">
       <header><h2>推导轮次</h2><span class="minor" id="roundLabel">等待求值</span></header>
       <div id="rounds" class="rounds"></div>
+    </section>
+    <section class="panel batch-panel">
+      <header><h2>定向绑定批次</h2><span class="minor" id="batchLabel">任意字段绑定 · 整批共享额度 · 完整 / 确证缺席 / 未完成三态</span></header>
+      <div class="batch-grid">
+        <div class="batch-controls">
+          <p class="batch-field-label">目标列表 JSON：每项 <code>{id?, relation, bindings:{字段:值}}</code></p>
+          <textarea id="batchTargets" class="batch-targets" spellcheck="false" aria-label="批次目标 JSON" placeholder='[{"relation":"emits","bindings":{"station":"ridge"}}]'></textarea>
+          <div class="batch-actions">
+            <button id="batchRun" class="primary">运行批次 →</button>
+            <button id="batchScene">载入长链扇出核验场景</button>
+          </div>
+          <p class="batch-hint">文档取左栏输入编辑器，额度取上方“候选检查预算”，整批共用。每个目标可对关系的任意字段给绑定值；层已封闭且无匹配才标“确证缺席”，额度截止的目标标“未完成”。</p>
+        </div>
+        <div id="batchResults" class="batch-results" aria-live="polite"><p class="empty">目标 JSON 已预填为内置遥测样例的四个绑定查询；运行后在此查看全部匹配与见证。</p></div>
+      </div>
     </section>
     <div class="bottom-grid">
       <section class="panel"><header><h2>运行对照</h2></header><div class="footer-controls"><label for="leftRun">基准</label><select id="leftRun"></select><button id="compare">对照当前关系</button></div><div id="comparison" class="comparison" aria-live="polite"></div></section>

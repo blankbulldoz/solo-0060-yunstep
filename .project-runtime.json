@@ -49,6 +49,10 @@
     {
       "workflow_id": "replay",
       "command": "python3 -m examples.desk_walk replay"
+    },
+    {
+      "workflow_id": "batch",
+      "command": "python3 -m examples.batch_demo"
     }
   ]
 }
