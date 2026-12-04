@@ -19,7 +19,7 @@ def shape(value, required, path, optional=()):
 
 
 def sequence(value, path, minimum=0, maximum=256):
-    if not isinstance(value, list) or not minimum <= len(value) <= maximum:
+    if not isinstance(value, (list, tuple)) or not minimum <= len(value) <= maximum:
         invalid(path, f'需要包含 {minimum} 到 {maximum} 项的数组')
     return value
 

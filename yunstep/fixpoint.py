@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from .budget import DEFAULT_LIMIT, MAX_MODEL_ROWS, MAX_STAGE_ROUNDS, Meter, validate_limit
+from .contracts import Facts
 from .errors import Problem
 from .join import candidates
 from .planning import Plan
@@ -10,6 +11,7 @@ from .witness import Witness
 @dataclass(frozen=True)
 class Model:
     plan: Plan
+    facts: Facts
     rows: dict
     witnesses: dict
     rounds: tuple
@@ -17,9 +19,9 @@ class Model:
     limit: int
 
 
-def evaluate(plan, limit=DEFAULT_LIMIT):
+def evaluate(plan, facts, limit=DEFAULT_LIMIT):
     meter = Meter(validate_limit(limit))
-    rows = {name: set(plan.program.facts.get(name, ())) for name in plan.program.relations}
+    rows = {name: set(facts.rows.get(name, ())) for name in plan.program.relations}
     ordered = {name: sorted(values) for name, values in rows.items()}
     witnesses = {name: {} for name in rows}
     journal = []
@@ -52,5 +54,5 @@ def evaluate(plan, limit=DEFAULT_LIMIT):
                 break
         else:
             raise Problem('round_limit', '达到单层轮次上限，计算未收敛', str(stage.index))
-    return Model(plan, {name: frozenset(values) for name, values in rows.items()},
+    return Model(plan, facts, {name: frozenset(values) for name, values in rows.items()},
                  witnesses, tuple(journal), meter.work, limit)

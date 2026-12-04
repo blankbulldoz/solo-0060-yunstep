@@ -15,8 +15,8 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def input_identity(program):
-    payload = canonical(serialize(program))
+def input_identity(program, facts):
+    payload = canonical(serialize(program, facts))
     if len(payload) > DOCUMENT_BYTES:
         raise Problem('document_limit', '规范化文档超出 3 MiB，无法作为单份凭证复算', 'document', 413)
     return hashlib.sha256(payload).hexdigest()

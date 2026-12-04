@@ -1,12 +1,16 @@
-from dataclasses import replace
-
+from .contracts import Facts
 from .errors import Problem
 from .facts import MAX_INPUT_ROWS
 from .validation import identifier, invalid, row, sequence, shape
 
 
-def revise(plan, changes):
-    original = plan.program.facts
+def revise(plan, facts, changes):
+    """在旧运行的事实版本上应用一批变更，产出新的事实版本。
+
+    编译计划保持不变；任一变更未实际增删一行即整批拒绝，
+    调用方在拿到新事实前仍可继续使用旧运行。
+    """
+    original = facts.rows
     touched = {}
     seen = set()
     for i, item in enumerate(sequence(changes, 'changes', 1, 600)):
@@ -31,7 +35,7 @@ def revise(plan, changes):
             raise Problem('fact_conflict', '新增行已存在，或撤去行未登记', path, 409)
         else:
             invalid(path + '.op', '操作须为 add 或 remove')
-    facts = {**original, **{name: frozenset(items) for name, items in touched.items()}}
-    if sum(map(len, facts.values())) > MAX_INPUT_ROWS:
+    rows = {**original, **{name: frozenset(items) for name, items in touched.items()}}
+    if sum(map(len, rows.values())) > MAX_INPUT_ROWS:
         invalid('changes', '变更后的原始事实超过总行数上限')
-    return replace(plan, program=replace(plan.program, facts=facts))
+    return Facts(rows)

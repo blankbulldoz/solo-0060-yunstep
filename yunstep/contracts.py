@@ -33,6 +33,12 @@ class Rule:
 
 @dataclass(frozen=True)
 class Program:
+    """编译期规则清单：只含关系声明与规则，与原始事实解耦。"""
     relations: dict[str, Relation]
     rules: tuple[Rule, ...]
-    facts: dict[str, frozenset[Row]]
+
+
+@dataclass(frozen=True)
+class Facts:
+    """运行期事实：一份事实版本，可在同一编译产物上反复装载。"""
+    rows: dict[str, frozenset[Row]]

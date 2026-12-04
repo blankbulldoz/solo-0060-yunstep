@@ -23,7 +23,7 @@ python3 -m examples.labs chain --width 24 > /tmp/yunstep-chain.json
 python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 ```
 
-`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
+`desk_walk` 在临时环回端口使用实际 HTTP 服务，分别执行 10 个公开流程，包含负依赖周期、工作量耗尽、不兼容字段和不匹配凭证等失败路径。`twin_facts` 用同一次编译产物分别跑两套原始事实，覆盖同构校验、失败修订、交错读取和凭证复算。`labs` 输出可在界面导入的完整清单，`chain` 与 `fan` 在相同宽度具有相同边数但可达性和轮次分布不同。独立测试套件延后。
 
 ## HTTP 入口
 
@@ -33,6 +33,7 @@ python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 |---|---|---|
 | `plan` | `document` | 关系定义、正负依赖、层成员与规则 |
 | `execute` | `document`，可选 `limit` | 运行句柄、计划、内容指纹、轮次与资源计数 |
+| `fact_run` | `run`、`source`，可选 `limit` | 在该运行的同一编译产物上装载另一套事实来源后的新运行 |
 | `relation` | `run`, `relation`，可选 `offset`, `size` | 有序结果页与下一页位置 |
 | `probe` | `run`, `relation`, `row` | 已封闭模型中的成立状态及派生轮次 |
 | `proof` | `run`, `relation`, `row`，可选 `nodes` | 一条首次见证所形成的图和省略计数 |
@@ -40,5 +41,11 @@ python3 -m examples.labs fan --width 24 > /tmp/yunstep-fan.json
 | `compare` | `left`, `right`, `relation`，可选 `maximum` | 对照关系的新增、撤去、共有及截断信息 |
 | `receipt` | `run` | 含输入与指纹的 `yunstep-receipt:v1` 凭证 |
 | `replay` | `receipt`，可选 `limit` | 独立复算成功后登记的新运行 |
+
+### 计划与运行事实的边界
+
+编译产物（关系声明、规则、带符号依赖和分层）不再内嵌任何原始事实，一次编译可被多次执行、修订和复算复用；调用方无需复制编译计划或改动已发布的模型。每次运行单独持有自己的 `Facts` 事实版本，交错读取两个运行时各自封闭、互不串扰，导出的凭证也只携带那次运行自己的事实。
+
+`fact_run` 的 `source` 形如 `{"relations": [...], "facts": {...}}`，只需列出输入关系的子集，缺失的输入关系按空事实处理。装载前逐关系比对字段名、次序与类型：同名同列数但字段次序或字段类型不合的来源在运行前以 `invalid_input` 拒绝，不会产生部分模型。仓内示例 `python3 -m examples.twin_facts all` 用同一编译产物跑两套只改低层 `offline` 事实的版本，让否定条件得出相反结论，并在两次执行之间插入一次失败修订；它同时在进程内核对编译产物的对象身份、在实际 HTTP 服务上核对旧运行见证、v1 凭证和结果指纹仍可独立复核。
 
 单次最多接受 4 MiB JSON。可发布运行的规范化输入限 3 MiB、原始事实 12,000 行、全模型 50,000 行、每层 600 轮。候选检查默认 800,000 次，可设置上限为 2,000,000。每个参与匹配的正候选和每个被检查的负项计一次，未收敛时不给结果指纹。浏览器表格和 API 使用同一模型。服务保留最近 8 条写入成功的运行，持久交接使用凭证。

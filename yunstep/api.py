@@ -14,6 +14,7 @@ class Api:
         self.entries = {
             'plan': (self._plan, ('document',), ()),
             'execute': (self._execute, ('document',), ('limit',)),
+            'fact_run': (self._fact_run, ('run', 'source'), ('limit',)),
             'relation': (self._relation, ('run', 'relation'), ('offset', 'size')),
             'probe': (self._probe, ('run', 'relation', 'row'), ()),
             'proof': (self._proof, ('run', 'relation', 'row'), ('nodes',)),
@@ -38,6 +39,10 @@ class Api:
 
     def _execute(self, data):
         return self.desk.execute(data['document'], data.get('limit', DEFAULT_LIMIT))
+
+    def _fact_run(self, data):
+        return self.desk.run_facts(identifier_or_run(data['run']), data['source'],
+                                   data.get('limit', DEFAULT_LIMIT))
 
     def _relation(self, data):
         return page(self._run(data['run']).model, data['relation'], data.get('offset', 0), data.get('size', 40))

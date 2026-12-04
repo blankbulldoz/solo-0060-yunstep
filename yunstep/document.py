@@ -1,6 +1,6 @@
-from .contracts import Program, Variable
+from .contracts import Facts, Program, Variable
 from .declarations import declarations
-from .facts import facts
+from .facts import build_facts
 from .syntax import rules
 from .validation import shape
 
@@ -8,7 +8,9 @@ from .validation import shape
 def parse(value):
     shape(value, ('relations', 'rules', 'facts'), 'document')
     relations = declarations(value['relations'])
-    return Program(relations, rules(value['rules']), facts(value['facts'], relations))
+    program = Program(relations, rules(value['rules']))
+    facts = build_facts(value['facts'], relations)
+    return program, facts
 
 
 def atom_document(atom):
@@ -26,12 +28,12 @@ def atom_document(atom):
     return result
 
 
-def serialize(program):
+def serialize(program, facts):
     return {
         'relations': [{'name': name, 'role': relation.role,
                        'columns': [{'name': label, 'type': kind} for label, kind in relation.columns]}
                       for name, relation in program.relations.items()],
         'rules': [{'id': rule.name, 'head': atom_document(rule.head),
                    'body': [atom_document(atom) for atom in rule.body]} for rule in program.rules],
-        'facts': {name: sorted(rows) for name, rows in program.facts.items()},
+        'facts': {name: sorted(rows) for name, rows in facts.rows.items()},
     }
